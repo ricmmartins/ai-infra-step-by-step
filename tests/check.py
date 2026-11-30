@@ -23,6 +23,8 @@ with sync_playwright() as p:
               for i in range(len(flags)):
                   pg.goto(f'{url}#{id}/{i+1}'); pg.reload()
                   if pg.evaluate('document.documentElement.scrollWidth>innerWidth'): fail.append(f'{bn}/{lang}:{id}/{i+1} horizontal scroll')
+          meta = pg.evaluate("""()=>{const bad=[];const ok=new Set(Object.keys(ST));for(const id in LESSONS){if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(REV[id]||''))bad.push(id+': sem REV');const n=STEPS(LESSONS[id]).length;for(const i in SVC[id]||{}){if(+i>=n)bad.push(id+'/'+i+': SVC fora dos passos');for(const k of SVC[id][i]){const v=SV_[k];if(!v)bad.push(id+': SVC '+k+' indefinido');else if(!ok.has(v[1]))bad.push(k+': status '+v[1])}}STEPS(LESSONS[id]).forEach((s,i)=>{if(!SRCL(s,id).length)bad.push(id+'/'+(i+1)+': sem fontes')})}for(const id in SVC)if(!LESSONS[id])bad.push('SVC de lição inexistente: '+id);return bad}""")
+          fail += [f'{bn}/{lang}: {m}' for m in meta]
           fail += [f'{bn}/{lang}: JS error {e}' for e in errs]
     b.close()
 print('\n'.join(fail) or 'OK'); sys.exit(1 if fail else 0)

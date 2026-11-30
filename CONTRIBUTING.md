@@ -8,6 +8,9 @@ Obrigado por ajudar. / Thanks for helping.
 3. **Estrutura de um passo:** cena e texto (`h`, `p`), `key` (ideia central), `field` (história de campo), `warn` (erro comum e o que quebra), `prac` (métrica, comando ou decisão) e `deep` (aprofundar, opcional).
 4. **Cenários de campo.** São situações típicas, compostas, e aparecem rotuladas como ilustrativas. Não apresente um cenário inventado como experiência real de uma pessoa ou empresa, e não cite nomes de clientes. Se for um caso real e autorizado, diga isso no texto.
 5. **Tom:** direto, de quem já operou isso. Sem frases de efeito vazias.
+6. **Data de revisão.** Mudou uma lição? Atualize a data dela em `REV` (`src/engine.js`).
+7. **Serviços do Azure.** Passo que cita um serviço do Azure precisa de entrada em `SVC` (`src/engine.js`) com o status lido na Microsoft Learn: `ga` (a página não tem selo de Preview), `mixed` (GA com partes em Preview), `preview`, `cur` (tamanho de VM sem fim de vida anunciado) ou `retired`. Atualize `VERIF` quando reconferir. Nunca apresente Preview como pronto para produção.
+8. **Fontes.** O bloco "Fontes deste passo" é montado sozinho a partir do texto: referências "cap. N", links da Microsoft Learn, entradas de `SVC`, e as marcas "conta nossa" e "ilustrativo". Para uma fonte entrar no bloco, ela precisa estar no texto do passo.
 
 ## Código
 - Sem dependências de runtime novas. O site é HTML/CSS/JS estático.

@@ -19,6 +19,7 @@ Interactive, bilingual visual guide to AI infrastructure: 17 lessons, 6 modules 
 3. Inferência: prefill vs decode, batching e PagedAttention, RAG, agentes
 4. Operação: Azure OpenAI (429, TPM, PTU), DCGM, FinOps, troubleshooting
 5. Arquitetura Azure: híbrido, landing zone, segurança e decisão
+6. Encerramento: o mapa do guia, as quatro perguntas e onde continuar
 
 Base: [AI for Infra Pros](https://github.com/ricmmartins/ai-for-infra-pros) e [AI Infrastructure for Architects](https://github.com/ricmmartins/ai-infrastructure-for-architects).
 
@@ -37,8 +38,18 @@ python3 build.py   # gera index.html a partir de src/
 Veja [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Status
-As 17 lições têm "Na prática" em todos os 106 passos, "Aprofundar" em 59 e 7 cenários de campo ilustrativos (compostos, rotulados como tal). Tempos por lição são calculados a partir da contagem de palavras (ver CONTRIBUTING.md), não medidos com leitores; os níveis são julgamento do autor. Testado em Chromium; Firefox, Safari e leitores de tela ainda não.
-All 17 lessons have "In practice" on all 106 steps, "Go deeper" on 59 and 7 illustrative field scenarios (composites, labeled as such). Per-lesson times are computed from word counts, not measured with readers; levels are the author's judgment. Tested on Chromium only; Firefox, Safari and screen readers are not tested yet.
+As 17 lições têm "Na prática" em todos os 106 passos, "Aprofundar" em 59 e 7 cenários de campo ilustrativos (compostos, rotulados como tal). Tempos por lição são calculados a partir da contagem de palavras (ver CONTRIBUTING.md), não medidos com leitores; os níveis são julgamento do autor. O CI testa cada passo em Chromium, Firefox e WebKit (o motor do Safari), em PT e EN, a 390 px. Não foram testados: Safari e iPhone reais, leitores de tela e revisão do inglês por falante nativo.
+All 17 lessons have "In practice" on all 106 steps, "Go deeper" on 59 and 7 illustrative field scenarios (composites, labeled as such). Per-lesson times are computed from word counts, not measured with readers; levels are the author's judgment. CI tests every step on Chromium, Firefox and WebKit (Safari's engine), in PT and EN, at 390 px. Not tested: real Safari and iPhone, screen readers, and a native-speaker review of the English.
+
+## Como o guia mostra de onde vem cada coisa / How the guide shows its sources
+- Cada lição mostra a data da última revisão. / Every lesson shows its last review date.
+- Cada passo tem "Fontes deste passo": capítulos dos livros, páginas da Microsoft Learn e, quando há, a marca de conta nossa ou de valor ilustrativo. / Every step lists its sources: book chapters, Microsoft Learn pages and, when present, our own math or illustrative values.
+- Passos que citam um serviço do Azure mostram o status (GA, Preview, retirado) e a data em que foi conferido na Microsoft Learn. Preview nunca aparece como pronto para produção. / Steps that cite an Azure service show its status and the date it was checked on Microsoft Learn. Preview is never presented as production-ready.
+- Preços vêm dos livros e não são cotação ao vivo. / Prices come from the books and are not live quotes.
+- Achou um erro? Use "Reportar erro neste passo". / Found an error? Use "Report an error in this step".
+
+## Privacidade / Privacy
+Sem rastreamento, cookies ou chamadas externas. O progresso e o idioma ficam só no `localStorage` do seu navegador. / No tracking, cookies or external calls. Progress and language stay in your browser's `localStorage` only.
 
 ## Créditos
 Inspirado no curso [System Design](https://designed-to-scale.vercel.app/), de Dilum Sanjaya. Sem código ou texto copiados.
