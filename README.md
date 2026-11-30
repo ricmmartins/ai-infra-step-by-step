@@ -1,0 +1,47 @@
+# AI Infra passo a passo / step by step
+
+Guia visual e interativo (PT-BR e EN) sobre infraestrutura de AI: 17 lições em 6 módulos (a última é o fechamento, com links para os dois livros), com cenas isométricas animadas, progresso salvo, busca e navegação por passos.
+
+Interactive, bilingual visual guide to AI infrastructure: 17 lessons, 6 modules (the last is a wrap-up linking to both books), animated isometric scenes, saved progress, search and step navigation.
+
+## Demo
+| Memória da GPU: o KV cache cresce até o OOM / GPU memory: KV cache grows until OOM | Batching estático vs contínuo / Static vs continuous batching |
+|---|---|
+| ![OOM](docs/oom.gif) | ![Batching](docs/batching.gif) |
+
+| Azure OpenAI: PTU + Standard como overflow / PTU + Standard overflow | Você decide onde estoura: slider de requisições / You decide where it overflows: requests slider |
+|---|---|
+| ![Overflow](docs/overflow.gif) | ![Slider](docs/slider.gif) |
+
+## Conteúdo
+1. Fundamentos: por que AI é diferente, treino/inferência/agentes, dados e I/O
+2. Compute e GPU: memória e OOM, famílias de VM e interconexão, multi-GPU
+3. Inferência: prefill vs decode, batching e PagedAttention, RAG, agentes
+4. Operação: Azure OpenAI (429, TPM, PTU), DCGM, FinOps, troubleshooting
+5. Arquitetura Azure: híbrido, landing zone, segurança e decisão
+
+Base: [AI for Infra Pros](https://github.com/ricmmartins/ai-for-infra-pros) e [AI Infrastructure for Architects](https://github.com/ricmmartins/ai-infrastructure-for-architects).
+
+## Rodar
+Abra `index.html` no navegador. É um arquivo único, sem servidor.
+
+## Publicar (GitHub Pages)
+Faça commit de `index.html` na raiz e ative Pages em Settings > Pages (branch principal, pasta `/`). A pasta `docs/` guarda só os GIFs do README. / Commit `index.html` at the repo root and enable Pages from the root; `docs/` only holds the README GIFs.
+
+## Desenvolver
+```
+src/            engine.js, scene.js, kit.js, style.css, en.js, lessons/*.js, fonts/ + fonts.css (IBM Plex, OFL)
+tests/check.py  paridade PT/EN, "Na prática" em todo passo, sem scroll horizontal, em Chromium, Firefox e WebKit (CI em .github/workflows)
+python3 build.py   # gera index.html a partir de src/
+```
+Veja [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Status
+As 17 lições têm "Na prática" em todos os 106 passos, "Aprofundar" em 59 e 7 cenários de campo ilustrativos (compostos, rotulados como tal). Tempos por lição são calculados a partir da contagem de palavras (ver CONTRIBUTING.md), não medidos com leitores; os níveis são julgamento do autor. Testado em Chromium; Firefox, Safari e leitores de tela ainda não.
+All 17 lessons have "In practice" on all 106 steps, "Go deeper" on 59 and 7 illustrative field scenarios (composites, labeled as such). Per-lesson times are computed from word counts, not measured with readers; levels are the author's judgment. Tested on Chromium only; Firefox, Safari and screen readers are not tested yet.
+
+## Créditos
+Inspirado no curso [System Design](https://designed-to-scale.vercel.app/), de Dilum Sanjaya. Sem código ou texto copiados.
+
+## Licença
+Código: MIT ([LICENSE](LICENSE)). Conteúdo: CC BY-SA 4.0 ([LICENSE-CONTENT.md](LICENSE-CONTENT.md)).

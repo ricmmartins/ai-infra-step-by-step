@@ -1,0 +1,21 @@
+name: Erro no conteúdo / Content error
+description: Número errado, texto confuso, tradução ruim ou cena que não bate com o texto. / Wrong number, confusing text, bad translation or a scene that disagrees with the text.
+title: "[erro] "
+labels: ["conteúdo"]
+body:
+  - type: input
+    id: onde
+    attributes:
+      label: Onde / Where
+      description: Preenchido pelo botão "Reportar erro neste passo". / Prefilled by the "Report an error" link.
+    validations: { required: true }
+  - type: textarea
+    id: problema
+    attributes:
+      label: O que está errado / What is wrong
+    validations: { required: true }
+  - type: textarea
+    id: fonte
+    attributes:
+      label: Fonte ou correção sugerida / Source or suggested fix
+      description: Link, capítulo ou trecho que sustenta a correção. / Link, chapter or passage that backs the fix.

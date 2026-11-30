@@ -1,0 +1,28 @@
+name: Proposta de cenário / Scenario proposal
+description: Sugira um cenário de campo composto (ilustrativo) para uma lição. / Suggest a composite (illustrative) field scenario for a lesson.
+title: "[cenário] "
+labels: ["cenário"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Cenários são **compostos e ilustrativos**: nunca descreva um cliente ou empresa real, nem use números que não possam ser derivados do material-fonte ou de uma conta mostrada. / Scenarios are **composite and illustrative**: never describe a real customer or company, and no numbers that cannot be derived from the source material or a shown calculation.
+  - type: input
+    id: licao
+    attributes: { label: Lição e passo / Lesson and step, placeholder: "batching / 4" }
+    validations: { required: true }
+  - type: textarea
+    id: cenario
+    attributes: { label: Cenário / Scenario, description: "Situação, sintoma, decisão tomada. / Situation, symptom, decision." }
+    validations: { required: true }
+  - type: textarea
+    id: contas
+    attributes: { label: Números e contas / Numbers and calculations, description: "De onde vem cada número (capítulo do material-fonte ou conta). / Where each number comes from." }
+    validations: { required: true }
+  - type: checkboxes
+    id: ok
+    attributes:
+      label: Confirmação / Confirmation
+      options:
+        - label: É composto, não descreve cliente real. / It is composite, not a real customer.
+          required: true
