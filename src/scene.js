@@ -50,7 +50,7 @@ function mount(host){
   nodes.forEach((o,id)=>{if(!want.has(id)){const g=o.g;g.style.opacity=0;nodes.delete(id);setTimeout(()=>g.remove(),500)}});
   d.nodes.forEach(n=>{const k0=K[n.kind]||K.app,k=n.hue!=null?{...k0,c:pal(n.hue)}:k0,[sx0,sy0]=proj(n.x,n.y),sx=sx0,sy=sy0-(n.lift||0),s=n.s||k.s;let o=nodes.get(n.id);
    if(!o||o.kind!==n.kind||o.s!==s||o.hue!==n.hue){o&&o.g.remove();o={g:block(n,k),kind:n.kind,s,hue:n.hue};nodes.set(n.id,o);const g=o.g;g.style.transitionDelay=(n.delay||0)+'ms';g.style.opacity=0;g.style.transform='translate('+sx+'px,'+(sy-18)+'px)';ly.appendChild(g);
-    requestAnimationFrame(()=>requestAnimationFrame(()=>{g.style.opacity=1;g.style.transform='translate('+sx+'px,'+sy+'px)'}))}
+    const oo=o;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(nodes.get(n.id)!==oo)return;g.style.opacity=1;g.style.transform='translate('+oo.x+'px,'+oo.y+'px)'}))}
    else{o.g.style.opacity=1;o.g.style.transform='translate('+sx+'px,'+sy+'px)'}
    Object.assign(o,{x:sx,y:sy,h:n.h||k.h,z:k.z?-1:n.x+n.y+(n.lift||0)/1000,delay:n.delay||0});label(o,n);o.g.classList.toggle('hl',!!n.hl)});
   place();
