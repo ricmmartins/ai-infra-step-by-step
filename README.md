@@ -1,8 +1,8 @@
 # AI Infra passo a passo / step by step
 
-Guia visual e interativo (PT-BR e EN) sobre infraestrutura de AI: 22 lições em 6 módulos (a última é o fechamento, com links para os dois livros), com cenas isométricas animadas, progresso salvo, busca e navegação por passos.
+Guia visual e interativo (PT-BR e EN) sobre infraestrutura de AI: 23 lições em 6 módulos (a última é o fechamento, com links para os dois livros), com cenas isométricas animadas, progresso salvo, busca e navegação por passos.
 
-Interactive, bilingual visual guide to AI infrastructure: 22 lessons, 6 modules (the last is a wrap-up linking to both books), animated isometric scenes, saved progress, search and step navigation.
+Interactive, bilingual visual guide to AI infrastructure: 23 lessons, 6 modules (the last is a wrap-up linking to both books), animated isometric scenes, saved progress, search and step navigation.
 
 ## Demo
 | Memória da GPU: o KV cache cresce até o OOM / GPU memory: KV cache grows until OOM | Batching estático vs contínuo / Static vs continuous batching |
@@ -18,7 +18,7 @@ Interactive, bilingual visual guide to AI infrastructure: 22 lessons, 6 modules 
 2. Compute e GPU: memória e OOM (com estimador de GPUs por modelo), famílias de VM e interconexão, multi-GPU
 3. Inferência: prefill vs decode, batching e PagedAttention, RAG, agentes
 4. Operação: tipos de deployment e residência, quota, capacidade e reservas, Azure OpenAI (429, TPM, PTU), DCGM, avaliação e qualidade, FinOps (com comparador token × GPU-hora), troubleshooting
-5. Arquitetura Azure: híbrido, landing zone, segurança de LLM e responsabilidade compartilhada, decisão
+5. Arquitetura Azure: infraestrutura própria (GPU no AKS, KAITO, Ray, Batch, CycleCloud e Container Apps com GPU), híbrido, landing zone, segurança de LLM e responsabilidade compartilhada, decisão
 6. Encerramento: o mapa do guia, as quatro perguntas e onde continuar
 
 Base: [AI for Infra Pros](https://github.com/ricmmartins/ai-for-infra-pros) e [AI Infrastructure for Architects](https://github.com/ricmmartins/ai-infrastructure-for-architects). A lição "Onde cada coisa vive no Azure" se apoia na série [AI on Azure](https://techcommunity.microsoft.com/blog/startupsatmicrosoftblog/ai-on-azure-101-training-fine-tuning-inference-and-where-everything-lives/4569066) (Ricardo Martins, Microsoft Community Hub), reescrita com palavras novas e reconferida na Microsoft Learn. / The "Where everything lives on Azure" lesson builds on the AI on Azure series, restated in new words and rechecked on Microsoft Learn.
@@ -38,8 +38,8 @@ python3 build.py   # gera index.html a partir de src/
 Veja [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Status
-As 22 lições têm "Na prática" em todos os 138 passos, "Aprofundar" em 92 e 12 cenários de campo ilustrativos (compostos, rotulados como tal). Seis lições (memória de GPU, prefill e decode, batching, RAG, agents e Azure OpenAI) terminam com "Teste-se": duas perguntas e uma conta, com correção na hora. Tempos por lição são calculados a partir da contagem de palavras (ver CONTRIBUTING.md), não medidos com leitores; os níveis são julgamento do autor. O CI testa cada passo em Chromium, Firefox e WebKit (o motor do Safari), em PT e EN, a 390 px. Não foram testados: Safari e iPhone reais, leitores de tela e revisão do inglês por falante nativo.
-All 22 lessons have "In practice" on all 138 steps, "Go deeper" on 92 and 12 illustrative field scenarios (composites, labeled as such). Six lessons (GPU memory, prefill and decode, batching, RAG, agents and Azure OpenAI) end with "Test yourself": two questions and one calculation, checked on the spot. Per-lesson times are computed from word counts, not measured with readers; levels are the author's judgment. CI tests every step on Chromium, Firefox and WebKit (Safari's engine), in PT and EN, at 390 px. Not tested: real Safari and iPhone, screen readers, and a native-speaker review of the English.
+As 23 lições têm "Na prática" em todos os 145 passos, "Aprofundar" em 99 e 14 cenários de campo ilustrativos (compostos, rotulados como tal). Sete lições (memória de GPU, prefill e decode, batching, RAG, agents, Azure OpenAI e infraestrutura própria) terminam com "Teste-se": três perguntas (em seis delas, duas perguntas e uma conta), com correção na hora. Tempos por lição são calculados a partir da contagem de palavras (ver CONTRIBUTING.md), não medidos com leitores; os níveis são julgamento do autor. O CI testa cada passo em Chromium, Firefox e WebKit (o motor do Safari), em PT e EN, a 390 px. Não foram testados: Safari e iPhone reais, leitores de tela e revisão do inglês por falante nativo.
+All 23 lessons have "In practice" on all 145 steps, "Go deeper" on 99 and 14 illustrative field scenarios (composites, labeled as such). Seven lessons (GPU memory, prefill and decode, batching, RAG, agents, Azure OpenAI and your own infrastructure) end with "Test yourself": three questions (in six of them, two questions and one calculation), checked on the spot. Per-lesson times are computed from word counts, not measured with readers; levels are the author's judgment. CI tests every step on Chromium, Firefox and WebKit (Safari's engine), in PT and EN, at 390 px. Not tested: real Safari and iPhone, screen readers, and a native-speaker review of the English.
 
 ## Como o guia mostra de onde vem cada coisa / How the guide shows its sources
 - Cada lição mostra a data da última revisão. / Every lesson shows its last review date.
