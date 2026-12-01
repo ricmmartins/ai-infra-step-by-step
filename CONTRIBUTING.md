@@ -10,7 +10,8 @@ Obrigado por ajudar. / Thanks for helping.
 5. **Tom:** direto, de quem já operou isso. Sem frases de efeito vazias.
 6. **Data de revisão.** Mudou uma lição? Atualize a data dela em `REV` (`src/engine.js`).
 7. **Serviços do Azure.** Passo que cita um serviço do Azure precisa de entrada em `SVC` (`src/engine.js`) com o status lido na Microsoft Learn: `ga` (a página não tem selo de Preview), `mixed` (GA com partes em Preview), `preview`, `cur` (tamanho de VM sem fim de vida anunciado) ou `retired`. Atualize `VERIF` quando reconferir. Nunca apresente Preview como pronto para produção.
-8. **Fontes.** O bloco "Fontes deste passo" é montado sozinho a partir do texto: referências "cap. N", links da Microsoft Learn, entradas de `SVC`, e as marcas "conta nossa" e "ilustrativo". Para uma fonte entrar no bloco, ela precisa estar no texto do passo.
+8. **Teste-se.** As perguntas ficam em `src/quiz.js`, em PT e EN com a mesma estrutura e a mesma resposta (o teste confere). Cada pergunta e cada conta se apoiam no conteúdo da própria lição, sem número novo; a explicação diz por que a resposta é a certa.
+9. **Fontes.** O bloco "Fontes deste passo" é montado sozinho a partir do texto: referências "cap. N", links da Microsoft Learn, entradas de `SVC`, e as marcas "conta nossa" e "ilustrativo". Para uma fonte entrar no bloco, ela precisa estar no texto do passo.
 
 ## Código
 - Sem dependências de runtime novas. O site é HTML/CSS/JS estático.

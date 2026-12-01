@@ -136,3 +136,9 @@ a.ref.b{font-weight:600;text-decoration-style:solid}
 .src summary{cursor:pointer;font:600 13px "IBM Plex Mono",monospace;padding:4px 0}
 @media print{header .lang,.tools,nav#side,.bar,.steps,.stage,.report,footer{display:none!important}.lay{display:block}details.deep,details.src{display:block}details>*{display:block}}
 .sl input[type=number]{width:100%;box-sizing:border-box;margin:4px 0 10px;font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1.5px solid var(--ink);border-radius:6px;padding:7px;display:block}
+.quiz{margin-top:16px;max-width:62ch;border-top:1.5px dashed var(--line,#8884);padding-top:10px}.quiz h4{margin:0 0 8px;font:600 15px "IBM Plex Mono",monospace}
+.qz{border:1.5px solid var(--ink);border-radius:8px;padding:10px 12px;margin:0 0 12px;background:var(--card)}.qz legend{font-weight:600;padding:0;float:left;width:100%;margin-bottom:4px}.qz legend+label{clear:both}.qz p{margin:0 0 8px}
+.qz label{display:block;margin:6px 0;cursor:pointer}.qz div>label,.qz>label[for]{display:inline}.qz input[type=text]{width:9em;font:inherit;padding:5px 7px;border:1.5px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink)}
+.qz-c{margin-top:8px;font:600 13px "IBM Plex Mono",monospace;padding:6px 12px;border:1.5px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+.qz-f{margin:8px 0 0}.qz-f.ok{color:light-dark(#1f6b2f,#8fd19e)}.qz-f.no{color:light-dark(#9b2c2c,#f2a3a3)}
+@media print{.qz-c,.qz input{display:none}}
