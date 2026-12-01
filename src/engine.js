@@ -85,6 +85,7 @@ let LANG=ld('aiv-lang',null)||((navigator.language||'').startsWith('pt')?'pt':'e
 const S=(pt,en)=>LANG==='en'?en:pt;
 const U=k=>UI[LANG][k];
 const reg=l=>{LESSONS[l.id]=l};
+let ANNT=0;const ANN=txt=>{clearTimeout(ANNT);ANNT=setTimeout(()=>{const r=$('#live');if(r){r.textContent='';setTimeout(()=>{r.textContent=txt},30)}},600)};
 const DCACHE={};
 const STEPS=L=>{const base=(LANG==='en'&&EN[L.id])||L.steps,dp=typeof DEPTH!=='undefined'&&DEPTH[LANG]&&DEPTH[LANG][L.id];if(!dp)return base;const k=LANG+L.id;if(DCACHE[k])return DCACHE[k];return DCACHE[k]=base.map((s,i)=>{const x=dp[i];if(!x)return s;const p=[].concat(s.p||[]);p.splice(Math.min(1,p.length),0,...(x.p||[]));return{...s,p,deep:[].concat(s.deep||[],x.d||[])}})};
 const ids=()=>PLAN.filter(p=>LESSONS[p[0]]).map(p=>p[0]);

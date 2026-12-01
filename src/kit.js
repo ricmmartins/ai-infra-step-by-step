@@ -13,7 +13,7 @@ function Lesson(cfg){
  mount(s){el=s;let h='<div id="sc"></div>';
   ct.forEach(c=>{h+='<div class="sl" data-c="'+c.k+'">'+(c.t==='c'?'<label class="chk"><input type="checkbox" id="'+c.k+'">'+c.lab()+'</label>':'<label for="'+c.k+'">'+c.lab()+(c.t==='r'?' <b id="'+c.k+'v"></b>':'')+'</label>'+(c.t==='r'?'<input id="'+c.k+'" type="range" min="'+c.min+'" max="'+c.max+'" step="'+(c.step||1)+'" value="'+c.val+'">':c.t==='n'?'<input id="'+c.k+'" type="number" inputmode="decimal" min="'+c.min+'" max="'+c.max+'" step="'+(c.step||'any')+'" value="'+c.val+'">':'<select id="'+c.k+'">'+c.opts().map((o,j)=>'<option value="'+j+'"'+(j===(c.val||0)?' selected':'')+'>'+o+'</option>').join('')+'</select>')+'')+'</div>'});
   s.innerHTML=h;sc=Scene.mount(s.querySelector('#sc'));
-  ct.forEach(c=>s.querySelector('#'+c.k).oninput=()=>L.update(idx))},
+  ct.forEach(c=>s.querySelector('#'+c.k).oninput=()=>{L.update(idx);ANN([...el.querySelectorAll('.chips .chip')].map(x=>x.innerText.replace(/\s*\n\s*/g,': ')).join('; '))})},
  update(i){ct.forEach(c=>{const e=el.querySelector('#'+c.k);st[c.k]=c.t==='c'?e.checked:c.t==='n'?Math.min(c.max,Math.max(c.min,isFinite(+e.value)&&e.value!==''?+e.value:c.val)):+e.value;const v=el.querySelector('#'+c.k+'v');if(v)v.textContent=c.fmt?c.fmt(st[c.k]):st[c.k];el.querySelector('[data-c='+c.k+']').classList.toggle('show',c.on.includes(i))});
   sc.set(cfg.scene(i,st))}};
  reg(L)}

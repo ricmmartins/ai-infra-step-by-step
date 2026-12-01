@@ -29,4 +29,27 @@ with sync_playwright() as p:
           fail += [f'{bn}/{lang}: {m}' for m in qz]
           fail += [f'{bn}/{lang}: JS error {e}' for e in errs]
     b.close()
+# Acessibilidade: axe-core em todos os passos (Chromium), PT e EN, temas claro e escuro, com os blocos recolhíveis abertos.
+axe_js = root / 'node_modules' / 'axe-core' / 'axe.min.js'
+if axe_js.exists():
+    axe = axe_js.read_text()
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        for lang in ('pt', 'en'):
+            for scheme in ('light', 'dark'):
+                pg = b.new_page(viewport={'width': 390, 'height': 844}, color_scheme=scheme)
+                pg.goto(url); pg.evaluate("l=>setLang(l)", lang); pg.add_script_tag(content=axe)
+                ids = pg.evaluate("Object.fromEntries(Object.keys(LESSONS).map(i=>[i,STEPS(LESSONS[i]).length]))")
+                for id, n in ids.items():
+                    for i in range(n):
+                        pg.evaluate(f"location.hash='#{id}/{i+1}'")
+                        pg.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)")
+                        for v in pg.evaluate("async()=>(await axe.run(document,{resultTypes:['violations']})).violations.map(v=>v.id+' ('+v.impact+')')"):
+                            fail.append(f'axe/{lang}/{scheme}:{id}/{i+1} {v}')
+                pg.close()
+        b.close()
+elif os.environ.get('CI'):
+    fail.append('axe-core não instalado no CI')
+else:
+    print('aviso: axe-core não instalado; rode npm install --no-save axe-core@4.10.2 para incluir o teste de acessibilidade')
 print('\n'.join(fail) or 'OK'); sys.exit(1 if fail else 0)

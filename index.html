@@ -196,6 +196,7 @@ a.ref.b{font-weight:600;text-decoration-style:solid}
 .qz-c{margin-top:8px;font:600 13px "IBM Plex Mono",monospace;padding:6px 12px;border:1.5px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
 .qz-f{margin:8px 0 0}.qz-f.ok{color:light-dark(#1f6b2f,#8fd19e)}.qz-f.no{color:light-dark(#9b2c2c,#f2a3a3)}
 @media print{.qz-c,.qz input{display:none}}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 </style>
 </head>
 <body>
@@ -203,9 +204,10 @@ a.ref.b{font-weight:600;text-decoration-style:solid}
 <div class="tools" role="search"><input id="q" type="search" autocomplete="off"><select id="pick"></select><div id="res" class="res"></div></div>
 <main>
 <nav id="side" aria-label="Mapa do curso / Course map"></nav>
-<section><header class="lh" id="lh"></header><div class="lay"><div class="lc"><div class="stage" id="stage" aria-live="polite"></div><div class="steps" id="steps"></div></div><div class="panel" id="panel"></div></div></section>
+<section><header class="lh" id="lh"></header><div class="lay"><div class="lc"><div class="stage" id="stage"></div><div class="steps" id="steps"></div></div><div class="panel" id="panel"></div></div></section>
 </main>
 <div class="bar"><button id="prev" class="bk"></button><button id="next" class="nx"></button></div>
+<div id="live" class="sr" role="status" aria-live="polite"></div>
 <footer></footer>
 <noscript>Este guia precisa de JavaScript. / This guide needs JavaScript.</noscript>
 <script>
@@ -296,6 +298,7 @@ let LANG=ld('aiv-lang',null)||((navigator.language||'').startsWith('pt')?'pt':'e
 const S=(pt,en)=>LANG==='en'?en:pt;
 const U=k=>UI[LANG][k];
 const reg=l=>{LESSONS[l.id]=l};
+let ANNT=0;const ANN=txt=>{clearTimeout(ANNT);ANNT=setTimeout(()=>{const r=$('#live');if(r){r.textContent='';setTimeout(()=>{r.textContent=txt},30)}},600)};
 const DCACHE={};
 const STEPS=L=>{const base=(LANG==='en'&&EN[L.id])||L.steps,dp=typeof DEPTH!=='undefined'&&DEPTH[LANG]&&DEPTH[LANG][L.id];if(!dp)return base;const k=LANG+L.id;if(DCACHE[k])return DCACHE[k];return DCACHE[k]=base.map((s,i)=>{const x=dp[i];if(!x)return s;const p=[].concat(s.p||[]);p.splice(Math.min(1,p.length),0,...(x.p||[]));return{...s,p,deep:[].concat(s.deep||[],x.d||[])}})};
 const ids=()=>PLAN.filter(p=>LESSONS[p[0]]).map(p=>p[0]);
@@ -430,7 +433,7 @@ function mount(host){
   dt.innerHTML='';flows=(d.flows||[]).map(f=>({...f,acc:f.every||800,dots:[]}));
   if(reduce)flows.forEach(f=>{const P=pts(f);if(P.length>1){const L=plen(P);[.25,.55,.85].forEach(t=>{const e=dot(f),p=at(P,L*t);e.setAttribute('cx',p[0]);e.setAttribute('cy',p[1])})}});
   q('.chips').innerHTML=(d.chips||[]).map(c=>'<div class="chip '+(c[2]||'')+'"><span>'+ico(c[0],c[3])+c[0]+'</span><b>'+c[1]+'</b></div>').join('');
-  q('.cap').innerHTML=d.caption?'<b>'+S('Neste passo','In this step')+'</b>'+d.caption:'';svg.setAttribute('aria-label',d.caption||'');
+  q('.cap').innerHTML=d.caption?'<b>'+S('Neste passo','In this step')+'</b>'+d.caption:'';{const lab=id=>{const n=d.nodes.find(x=>x.id===id);return n&&(n.label||n.tag)||''},nl=d.nodes.filter(n=>n.label||n.tag).map(n=>(n.label||'')+(n.tag?(n.label?' (':'')+n.tag+(n.label?')':''):'')+(n.hl?' ['+S('em destaque','highlighted')+']':'')),ln=(d.links||[]).map(([x,y])=>[lab(x),lab(y)]).filter(p=>p[0]&&p[1]).map(p=>p[0]+' → '+p[1]),fl=(d.flows||[]).filter(f=>f.name).map(f=>f.name+': '+f.path.map(lab).filter(Boolean).join(' → '));svg.setAttribute('aria-label',[String(d.caption||'').replace(/\.\s*$/,''),nl.length?S('Elementos: ','Elements: ')+nl.join(', '):'',ln.length?S('Ligações: ','Connections: ')+ln.join('; '):'',fl.length?S('Fluxos: ','Flows: ')+fl.join('; '):''].filter(Boolean).join('. '))}
   q('.lg').innerHTML=flows.filter(f=>f.name).map(f=>'<span><i style="--c:'+(COL[f.color]||f.color)+'"></i>'+f.name+'</span>').join('')}
  q('.ps').onclick=()=>{paused=!paused;q('.ps').innerHTML=paused?IC.play:IC.pause;q('.ps').setAttribute('aria-label',paused?S('Continuar','Resume'):S('Pausar','Pause'))};
  q('.fb').onclick=()=>host.classList.toggle('full');host.onkeydown=e=>{if(e.key==='Escape')host.classList.remove('full')};
@@ -454,7 +457,7 @@ function Lesson(cfg){
  mount(s){el=s;let h='<div id="sc"></div>';
   ct.forEach(c=>{h+='<div class="sl" data-c="'+c.k+'">'+(c.t==='c'?'<label class="chk"><input type="checkbox" id="'+c.k+'">'+c.lab()+'</label>':'<label for="'+c.k+'">'+c.lab()+(c.t==='r'?' <b id="'+c.k+'v"></b>':'')+'</label>'+(c.t==='r'?'<input id="'+c.k+'" type="range" min="'+c.min+'" max="'+c.max+'" step="'+(c.step||1)+'" value="'+c.val+'">':c.t==='n'?'<input id="'+c.k+'" type="number" inputmode="decimal" min="'+c.min+'" max="'+c.max+'" step="'+(c.step||'any')+'" value="'+c.val+'">':'<select id="'+c.k+'">'+c.opts().map((o,j)=>'<option value="'+j+'"'+(j===(c.val||0)?' selected':'')+'>'+o+'</option>').join('')+'</select>')+'')+'</div>'});
   s.innerHTML=h;sc=Scene.mount(s.querySelector('#sc'));
-  ct.forEach(c=>s.querySelector('#'+c.k).oninput=()=>L.update(idx))},
+  ct.forEach(c=>s.querySelector('#'+c.k).oninput=()=>{L.update(idx);ANN([...el.querySelectorAll('.chips .chip')].map(x=>x.innerText.replace(/\s*\n\s*/g,': ')).join('; '))})},
  update(i){ct.forEach(c=>{const e=el.querySelector('#'+c.k);st[c.k]=c.t==='c'?e.checked:c.t==='n'?Math.min(c.max,Math.max(c.min,isFinite(+e.value)&&e.value!==''?+e.value:c.val)):+e.value;const v=el.querySelector('#'+c.k+'v');if(v)v.textContent=c.fmt?c.fmt(st[c.k]):st[c.k];el.querySelector('[data-c='+c.k+']').classList.toggle('show',c.on.includes(i))});
   sc.set(cfg.scene(i,st))}};
  reg(L)}
