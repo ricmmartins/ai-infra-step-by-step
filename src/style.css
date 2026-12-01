@@ -135,3 +135,4 @@ a.ref.b{font-weight:600;text-decoration-style:solid}
 .vd{margin:6px 0 0;color:var(--mut);font-size:.8rem}
 .src summary{cursor:pointer;font:600 13px "IBM Plex Mono",monospace;padding:4px 0}
 @media print{header .lang,.tools,nav#side,.bar,.steps,.stage,.report,footer{display:none!important}.lay{display:block}details.deep,details.src{display:block}details>*{display:block}}
+.sl input[type=number]{width:100%;box-sizing:border-box;margin:4px 0 10px;font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1.5px solid var(--ink);border-radius:6px;padding:7px;display:block}
