@@ -1,8 +1,8 @@
 # AI Infra passo a passo / step by step
 
-Guia visual e interativo (PT-BR e EN) sobre infraestrutura de AI: 19 lições em 6 módulos (a última é o fechamento, com links para os dois livros), com cenas isométricas animadas, progresso salvo, busca e navegação por passos.
+Guia visual e interativo (PT-BR e EN) sobre infraestrutura de AI: 20 lições em 6 módulos (a última é o fechamento, com links para os dois livros), com cenas isométricas animadas, progresso salvo, busca e navegação por passos.
 
-Interactive, bilingual visual guide to AI infrastructure: 19 lessons, 6 modules (the last is a wrap-up linking to both books), animated isometric scenes, saved progress, search and step navigation.
+Interactive, bilingual visual guide to AI infrastructure: 20 lessons, 6 modules (the last is a wrap-up linking to both books), animated isometric scenes, saved progress, search and step navigation.
 
 ## Demo
 | Memória da GPU: o KV cache cresce até o OOM / GPU memory: KV cache grows until OOM | Batching estático vs contínuo / Static vs continuous batching |
@@ -17,7 +17,7 @@ Interactive, bilingual visual guide to AI infrastructure: 19 lessons, 6 modules 
 1. Fundamentos: por que AI é diferente, treino/inferência/agentes, dados e I/O, onde cada coisa vive no Azure
 2. Compute e GPU: memória e OOM, famílias de VM e interconexão, multi-GPU
 3. Inferência: prefill vs decode, batching e PagedAttention, RAG, agentes
-4. Operação: tipos de deployment e residência, Azure OpenAI (429, TPM, PTU), DCGM, FinOps, troubleshooting
+4. Operação: tipos de deployment e residência, quota, capacidade e reservas, Azure OpenAI (429, TPM, PTU), DCGM, FinOps, troubleshooting
 5. Arquitetura Azure: híbrido, landing zone, segurança e decisão
 6. Encerramento: o mapa do guia, as quatro perguntas e onde continuar
 
@@ -38,8 +38,8 @@ python3 build.py   # gera index.html a partir de src/
 Veja [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Status
-As 19 lições têm "Na prática" em todos os 118 passos, "Aprofundar" em 71 e 9 cenários de campo ilustrativos (compostos, rotulados como tal). Tempos por lição são calculados a partir da contagem de palavras (ver CONTRIBUTING.md), não medidos com leitores; os níveis são julgamento do autor. O CI testa cada passo em Chromium, Firefox e WebKit (o motor do Safari), em PT e EN, a 390 px. Não foram testados: Safari e iPhone reais, leitores de tela e revisão do inglês por falante nativo.
-All 19 lessons have "In practice" on all 118 steps, "Go deeper" on 71 and 9 illustrative field scenarios (composites, labeled as such). Per-lesson times are computed from word counts, not measured with readers; levels are the author's judgment. CI tests every step on Chromium, Firefox and WebKit (Safari's engine), in PT and EN, at 390 px. Not tested: real Safari and iPhone, screen readers, and a native-speaker review of the English.
+As 20 lições têm "Na prática" em todos os 124 passos, "Aprofundar" em 77 e 10 cenários de campo ilustrativos (compostos, rotulados como tal). Tempos por lição são calculados a partir da contagem de palavras (ver CONTRIBUTING.md), não medidos com leitores; os níveis são julgamento do autor. O CI testa cada passo em Chromium, Firefox e WebKit (o motor do Safari), em PT e EN, a 390 px. Não foram testados: Safari e iPhone reais, leitores de tela e revisão do inglês por falante nativo.
+All 20 lessons have "In practice" on all 124 steps, "Go deeper" on 77 and 10 illustrative field scenarios (composites, labeled as such). Per-lesson times are computed from word counts, not measured with readers; levels are the author's judgment. CI tests every step on Chromium, Firefox and WebKit (Safari's engine), in PT and EN, at 390 px. Not tested: real Safari and iPhone, screen readers, and a native-speaker review of the English.
 
 ## Como o guia mostra de onde vem cada coisa / How the guide shows its sources
 - Cada lição mostra a data da última revisão. / Every lesson shows its last review date.
