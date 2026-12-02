@@ -17,15 +17,13 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><h1 id="ttl"></h1><div class="hr"><a id="gh" class="gh" href="https://github.com/ricmmartins/ai-infra-visual" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg><span>Star</span></a><div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="pt">PT</button></div></div></header>
-<div class="tools" role="search"><input id="q" type="search" autocomplete="off"><select id="pick"></select><div id="res" class="res"></div></div>
+<header class="top"><h1 id="ttl"></h1><div class="tools" role="search"><input id="q" type="search" autocomplete="off"><select id="pick"></select><div id="res" class="res"></div></div><div class="hr"><a id="gh" class="gh" href="https://github.com/ricmmartins/ai-infra-visual" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg><span>Star</span></a><div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="pt">PT</button></div></div></header>
 <main>
-<nav id="side" aria-label="Mapa do curso / Course map"></nav>
-<section><header class="lh" id="lh"></header><div class="lay"><div class="lc"><div class="stage" id="stage"></div><div class="steps" id="steps"></div></div><div class="panel" id="panel"></div></div></section>
+<aside class="lft" aria-label="Curso e progresso / Course and progress"><nav id="side" aria-label="Mapa do curso / Course map"></nav><div id="prog" class="prog"></div><footer></footer></aside>
+<section class="ctr"><header class="lh" id="lh"></header><div class="lc"><div class="stage" id="stage"></div><div class="steps" id="steps"></div></div></section>
+<aside class="rc" aria-label="Passo atual / Current step"><div class="pcard"><div class="panel" id="panel"></div><div class="bar"><button id="prev" class="bk"></button><button id="next" class="nx"></button></div></div><div class="learn" id="learn"></div></aside>
 </main>
-<div class="bar"><button id="prev" class="bk"></button><button id="next" class="nx"></button></div>
 <div id="live" class="sr" role="status" aria-live="polite"></div>
-<footer></footer>
 <noscript>Este guia precisa de JavaScript. / This guide needs JavaScript.</noscript>
 <script src="engine.js"></script>
 <script src="scene.js"></script>

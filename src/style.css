@@ -165,3 +165,78 @@ body.pg-on .lay,body.pg-on .bar{display:none}
 .gi svg{width:18px;height:18px}
 .c-gpu .gi{background:#b3e063}.c-inf .gi{background:#9bbcf7}.c-rag .gi{background:#cdb0f5}.c-az .gi{background:#86dccb}.c-ops .gi{background:#f5cf7a}
 .ch{margin:18px 0}.ch h3{margin:0 0 6px;font:700 17px "IBM Plex Mono",monospace}.ch ul{margin:0;padding-left:20px}.ch li{margin:4px 0}.ch a{color:inherit}
+
+/* ===== Layout em três colunas (dez/2026) ===== */
+header.top{flex-wrap:wrap}
+header.top .tools{flex:1 1 320px;max-width:640px;margin:0;padding:0}
+header.top .res{left:0;right:0}
+header.top #q{padding:7px 10px}
+main{grid-template-columns:250px minmax(0,1fr);grid-template-areas:"l c" "l r";align-items:start}
+.lft{grid-area:l}.ctr{grid-area:c;min-width:0}.rc{grid-area:r;min-width:0;display:flex;flex-direction:column;gap:14px}
+.lft footer{padding:10px 4px 0;text-align:left;font-size:12px;line-height:1.5}
+/* Menu: pastas e arquivos */
+.nh{display:flex;justify-content:space-between;align-items:baseline;padding:2px 6px 8px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.nh b{font:700 14px "IBM Plex Mono",monospace}.nh span{font:500 11.5px "IBM Plex Mono",monospace;color:var(--mut)}
+nav .md{margin:2px 0}
+nav .md summary{display:flex;align-items:center;gap:8px;padding:6px 6px;border-radius:6px;cursor:pointer;list-style:none;font:600 13.5px "IBM Plex Mono",monospace}
+nav .md summary::-webkit-details-marker{display:none}
+nav .md summary::before{content:"";flex:none;width:6px;height:6px;border-right:1.8px solid var(--mut);border-bottom:1.8px solid var(--mut);transform:rotate(-45deg);margin:0 2px 0 2px;transition:transform .15s}
+nav .md[open] summary::before{transform:rotate(45deg)}
+nav .md summary:hover{background:var(--free)}
+nav .md summary:focus-visible{outline:3px solid var(--w);outline-offset:1px}
+nav .md .fo{flex:none;color:var(--ink)}
+nav .md .mn{flex:1;min-width:0}
+nav .md .mc{font:500 11.5px "IBM Plex Mono",monospace;color:var(--mut);font-style:normal}
+nav .ml{margin:2px 0 6px 21px;padding-left:9px;border-left:1.5px solid var(--line)}
+nav .ml a,nav .ml div{display:flex;align-items:flex-start;gap:7px;padding:5px 8px;margin:1px 0;border:1.5px solid transparent;border-left:1.5px solid transparent;border-radius:6px;font-size:13.5px;line-height:1.35;color:inherit;text-decoration:none}
+nav .ml .fi{flex:none;margin-top:2px;color:var(--mut)}
+nav .ml a:hover{background:var(--free)}
+nav .ml a.on{background:var(--go);border-color:var(--ink);box-shadow:2px 2px 0 var(--ink);font-weight:600}
+nav .ml a.on .fi{color:var(--ink)}
+nav .ml a.done::after{content:"✓";margin-left:auto;color:var(--ok);font-weight:700}
+nav .ml div{color:var(--mut)}
+/* Progresso */
+.prog{background:var(--card);border:1.5px solid var(--ink);border-radius:10px;padding:10px 12px;box-shadow:3px 3px 0 var(--ink)}
+.pgh{display:flex;justify-content:space-between;font:600 12.5px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.04em}
+.pgh span{color:var(--mut)}
+.prog .pb{margin-top:8px}
+/* Painel da direita */
+.pcard{background:var(--card);border:1.5px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink);min-width:0}
+.panel{margin:0;padding:16px 18px 6px}
+.pst{font:600 12px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.learn{background:var(--card);border:1.5px solid var(--ink);border-radius:10px;padding:12px 14px;box-shadow:3px 3px 0 var(--ink)}
+.learn>b{display:block;font:700 12.5px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.learn ul{list-style:none;margin:0;padding:0}
+.learn li{display:flex;gap:9px;align-items:flex-start;padding:4px 0;font-size:13.5px;line-height:1.4}
+.learn .cb{flex:none;width:16px;height:16px;margin-top:1px;border:1.5px solid var(--mut);border-radius:4px;display:grid;place-items:center;font-size:11px;font-weight:700;line-height:1}
+.learn li.ok .cb{background:var(--go);border-color:var(--ink);color:var(--ink)}
+.learn a{color:inherit;text-decoration:none}.learn a:hover,.learn a:focus-visible{text-decoration:underline}
+.learn li.cur a{font-weight:600}
+body.pg-on .lc,body.pg-on .rc{display:none}
+/* Até 1179 px: barra de navegação fixa embaixo, painel abaixo da cena */
+@media(max-width:1179px){
+ main{padding-bottom:90px}
+ .panel{position:static}
+ .pcard .bar{position:fixed;left:0;right:0;bottom:0;z-index:20;border-radius:0}
+}
+@media(max-width:760px){
+ main{grid-template-columns:1fr;grid-template-areas:"c" "r" "l"}
+ .lft{display:block}.lft nav{display:none}
+ header.top .tools{order:3;flex-basis:100%;max-width:none}
+}
+/* A partir de 1180 px: tela cheia em três colunas, cada uma com a sua rolagem */
+@media(min-width:1180px){
+ body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+ header.top{flex:none}
+ main{flex:1;min-height:0;width:100%;max-width:1680px;margin:0 auto;padding:14px 16px;gap:16px;grid-template-columns:270px minmax(0,1fr) minmax(340px,400px);grid-template-areas:"l c r";align-items:stretch}
+ .lft{display:flex;flex-direction:column;gap:12px;min-height:0}
+ .lft nav{flex:1;min-height:0;overflow:auto;background:var(--card);border:1.5px solid var(--ink);border-radius:10px;padding:10px 8px;box-shadow:3px 3px 0 var(--ink)}
+ .ctr{overflow:auto;min-height:0;padding:2px 6px 6px 2px}
+ .rc{min-height:0}
+ .pcard{flex:1;min-height:0;display:flex;flex-direction:column}
+ .panel{flex:1;min-height:0;overflow:auto;position:static}
+ .pcard .bar{position:static;flex:none;border:0;border-top:1.5px solid var(--line);background:transparent;padding:12px 14px;border-radius:0 0 10px 10px}
+ .learn{flex:none;max-height:34%;overflow:auto}
+ body.pg-on main{grid-template-columns:270px minmax(0,1fr);grid-template-areas:"l c"}
+}
+nav .nh b{display:inline;margin:0}
