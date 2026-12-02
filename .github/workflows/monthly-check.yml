@@ -26,4 +26,5 @@ jobs:
         if: steps.run.outputs.code != '0'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh issue create --title "Verificação mensal: links ou status para revisar ($(date +%Y-%m))" --body-file report.md
+        run: |
+          gh issue create --title "Verificação mensal: links ou status para revisar ($(date +%Y-%m))" --body-file report.md
