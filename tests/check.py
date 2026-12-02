@@ -48,7 +48,7 @@ if axe_js.exists():
                         pg.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)")
                         for v in pg.evaluate("async()=>(await axe.run(document,{resultTypes:['violations']})).violations.map(v=>v.id+' ('+v.impact+')')"):
                             fail.append(f'axe/{lang}/{scheme}:{id}/{i+1} {v}')
-                for pgid in ('glossary', 'changes'):  # páginas extras
+                for pgid in ('home', 'glossary', 'changes'):  # páginas extras
                     pg.evaluate(f"location.hash='#{pgid}'")
                     if pg.evaluate('document.documentElement.scrollWidth>innerWidth'): fail.append(f'{lang}/{scheme}:{pgid} horizontal scroll')
                     for v in pg.evaluate("async()=>(await axe.run(document,{resultTypes:['violations']})).violations.map(v=>v.id+' ('+v.impact+')')"):

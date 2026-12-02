@@ -1,0 +1,29 @@
+name: monthly-check
+# Todo dia 1º: confere links e o status (GA/Preview) dos serviços citados na Microsoft Learn.
+# Se algo mudou, abre uma issue com o relatório para revisão manual.
+on:
+  schedule:
+    - cron: '0 12 1 * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Conferir links e status na Learn
+        id: run
+        run: |
+          set +e
+          python3 tests/learn_status.py > report.md
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          cat report.md
+      - name: Abrir issue se houver algo para revisar
+        if: steps.run.outputs.code != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --title "Verificação mensal: links ou status para revisar ($(date +%Y-%m))" --body-file report.md

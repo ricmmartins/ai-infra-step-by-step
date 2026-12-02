@@ -10,4 +10,264 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/"/>
   </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/l/why/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/why/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/why/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/pt/l/why/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/why/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/why/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/l/modes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/modes/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/modes/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/pt/l/modes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/modes/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/modes/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/l/data/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/data/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/data/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/pt/l/data/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/data/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/data/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/l/where/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/where/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/where/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/pt/l/where/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/where/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/where/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/l/gpumem/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/gpumem/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/gpumem/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/pt/l/gpumem/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/gpumem/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/gpumem/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/l/vmfam/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/vmfam/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/vmfam/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/pt/l/vmfam/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/vmfam/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/vmfam/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/l/multigpu/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/multigpu/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/multigpu/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/pt/l/multigpu/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/multigpu/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/multigpu/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/l/prefill/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/prefill/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/prefill/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/pt/l/prefill/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/prefill/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/prefill/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/l/batching/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/batching/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/batching/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/pt/l/batching/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/batching/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/batching/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/l/engines/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/engines/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/engines/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/pt/l/engines/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/engines/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/engines/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/l/rag/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/rag/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/rag/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/pt/l/rag/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/rag/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/rag/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/l/agents/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/agents/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/agents/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/pt/l/agents/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/agents/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/agents/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/l/deploy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/deploy/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/deploy/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/pt/l/deploy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/deploy/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/deploy/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/l/quota/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/quota/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/quota/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/pt/l/quota/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/quota/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/quota/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/l/aoai/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/aoai/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/aoai/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/pt/l/aoai/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/aoai/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/aoai/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/l/dcgm/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/dcgm/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/dcgm/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/pt/l/dcgm/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/dcgm/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/dcgm/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/l/llmobs/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/llmobs/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/llmobs/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/pt/l/llmobs/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/llmobs/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/llmobs/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/l/evals/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/evals/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/evals/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/pt/l/evals/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/evals/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/evals/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/l/finops/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/finops/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/finops/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/pt/l/finops/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/finops/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/finops/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/l/trouble/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/trouble/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/trouble/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/pt/l/trouble/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/trouble/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/trouble/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/l/own/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/own/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/own/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/pt/l/own/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/own/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/own/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/l/hybrid/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/hybrid/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/hybrid/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/pt/l/hybrid/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/hybrid/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/hybrid/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/l/resil/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/resil/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/resil/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/pt/l/resil/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/resil/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/resil/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/l/landing/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/landing/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/landing/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/pt/l/landing/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/landing/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/landing/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/l/llmsec/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/llmsec/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/llmsec/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/pt/l/llmsec/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/llmsec/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/llmsec/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/l/closing/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/closing/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/closing/"/>
+  </url>
+  <url>
+    <loc>https://ricmmartins.github.io/ai-infra-visual/pt/l/closing/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/l/closing/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/l/closing/"/>
+  </url>
 </urlset>

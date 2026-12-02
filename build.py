@@ -19,8 +19,18 @@ for k,v in LANGS.items():
   h=re.sub(r'<meta name="description" content="[^"]*">',f'<meta name="description" content="{v["desc"]}">',h)
   h=re.sub(r'<meta property="og:title" content="[^"]*">',f'<meta property="og:title" content="{v["title"]}">',h)
   h=re.sub(r'<meta property="og:description" content="[^"]*">',f'<meta property="og:description" content="{v["ogd"]}">',h)
+  h=h.replace('docs/og.png','docs/og-'+k+'.png')
   h=h.replace('<!--SEO-->',f'<link rel="canonical" href="{BASE}{v["path"]}">\n{alt}<meta property="og:url" content="{BASE}{v["path"]}">\n<meta property="og:locale" content="{v["locale"]}">')
   out=pathlib.Path(v['path'] or '.')/'index.html';out.parent.mkdir(exist_ok=True);out.write_text(h);print(out,len(h),'bytes')
+# Páginas estáticas por lição (para buscadores); precisam do Playwright. Sem ele, o sitemap fica só com as duas páginas principais.
+lessons=[]
+try:
+  import sys;sys.path.insert(0,'tools');import static_pages;lessons=static_pages.run(pathlib.Path('.').resolve());print(len(lessons),'lições estáticas por idioma')
+except ImportError:
+  print('aviso: playwright indisponível; páginas estáticas por lição não geradas')
 links=''.join(f'    <xhtml:link rel="alternate" hreflang="{v["lang"]}" href="{BASE}{v["path"]}"/>\n' for v in LANGS.values())
-pathlib.Path('sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+''.join(f'  <url>\n    <loc>{BASE}{v["path"]}</loc>\n{links}  </url>\n' for v in LANGS.values())+'</urlset>\n')
+def entry(sfx):
+  alts=''.join(f'    <xhtml:link rel="alternate" hreflang="{v["lang"]}" href="{BASE}{v["path"]}{sfx}"/>\n' for v in LANGS.values())
+  return ''.join(f'  <url>\n    <loc>{BASE}{v["path"]}{sfx}</loc>\n{alts}  </url>\n' for v in LANGS.values())
+pathlib.Path('sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+entry('')+''.join(entry(f'l/{i}/') for i in lessons)+'</urlset>\n')
 pathlib.Path('robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n')

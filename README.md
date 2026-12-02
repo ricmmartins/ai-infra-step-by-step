@@ -25,7 +25,7 @@ If the guide helps you, a ⭐ on this repository helps other people find it.
 5. Azure architecture: your own infrastructure (GPUs on AKS, KAITO, Ray, Batch, CycleCloud and Container Apps with GPUs), hybrid, multi-region resilience, landing zones, LLM security and shared responsibility, decisions
 6. Wrap-up: the guide map, the four questions and where to go next
 
-Extras: a visual glossary with links to the lessons where each term is explained, and a "What's new" page.
+Extras: a home page with the course map and your progress, a visual glossary with links to the lessons where each term is explained, and a "What's new" page. Each lesson also has a lightweight static page (`l/<id>/`, `pt/l/<id>/`) so search engines can index its text.
 
 Based on [AI for Infra Pros](https://github.com/ricmmartins/ai-for-infra-pros) and [AI Infrastructure for Architects](https://github.com/ricmmartins/ai-infrastructure-for-architects). The "Where everything lives on Azure" lesson builds on the [AI on Azure](https://techcommunity.microsoft.com/blog/startupsatmicrosoftblog/ai-on-azure-101-training-fine-tuning-inference-and-where-everything-lives/4569066) series (Ricardo Martins, Microsoft Community Hub), restated in new words and rechecked on Microsoft Learn.
 
@@ -33,13 +33,14 @@ Based on [AI for Infra Pros](https://github.com/ricmmartins/ai-for-infra-pros) a
 Open `index.html` (English) or `pt/index.html` (Portuguese) in a browser. Each one is a single file, no server needed.
 
 ## Publish (GitHub Pages)
-Commit the generated `index.html`, `pt/index.html`, `sitemap.xml` and `robots.txt` and enable Pages from the repository root. The `docs/` folder only holds the README GIFs and the share image.
+Commit the generated `index.html`, `pt/index.html`, the static lesson pages in `l/` and `pt/l/`, `sitemap.xml` and `robots.txt`, and enable Pages from the repository root. The `docs/` folder only holds the README GIFs and the share image.
 
 ## Develop
 ```
 src/            engine.js, scene.js, kit.js, pages.js, style.css, en.js, lessons/*.js, fonts/ + fonts.css (IBM Plex, OFL)
 tests/check.py  PT/EN parity, "In practice" on every step, no horizontal scroll, on Chromium, Firefox and WebKit, plus axe (CI in .github/workflows)
-python3 build.py   # builds index.html (EN), pt/index.html (PT), sitemap.xml and robots.txt from src/
+python3 build.py   # builds index.html (EN), pt/index.html (PT), the static lesson pages, sitemap.xml and robots.txt from src/ (static pages need Playwright)
+python3 tests/learn_status.py   # checks cited links and GA/Preview status on Microsoft Learn (runs monthly in CI and opens an issue if something changed)
 ```
 See [CONTRIBUTING.md](CONTRIBUTING.md).
 
