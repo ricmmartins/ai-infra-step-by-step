@@ -44,7 +44,7 @@ def run(root: pathlib.Path):
             desc = html.escape(sub or title)
             page = f'''<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)} · {html.escape(d['title'])}</title><meta name="description" content="{desc}">
-<link rel="canonical" href="{url}">{alt}
+<link rel="canonical" href="{url}">{alt}<link rel="icon" href="{BASE}docs/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="{BASE}docs/favicon-32.png?v=2" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="{BASE}docs/apple-touch-icon.png?v=2">
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{desc}"><meta property="og:type" content="article"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}docs/og-{k}.png"><meta name="twitter:card" content="summary_large_image">
 <style>:root{{color-scheme:light dark;--bg:light-dark(#f3ede2,#0e151b);--card:light-dark(#fffbf4,#16212a);--ink:light-dark(#1b2530,#e6edf2);--mut:light-dark(#5a626b,#93a4b1);--line:light-dark(#d8cdbb,#2a3946)}}
 body{{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}}main{{max-width:760px;margin:0 auto;padding:24px 18px 60px}}
