@@ -1,17 +1,23 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>AI Infra passo a passo</title>
-<meta name="description" content="Guia visual interativo (PT/EN) sobre infraestrutura de AI: GPU, inferência, RAG, agents, Azure OpenAI, FinOps e troubleshooting. / Interactive visual guide to AI infrastructure.">
-<meta property="og:title" content="AI Infra passo a passo / step by step">
-<meta property="og:description" content="Guia visual interativo sobre infraestrutura de AI, em português e inglês.">
+<title>AI Infra step by step</title>
+<meta name="description" content="Interactive visual guide to AI infrastructure on Azure: GPUs, inference, RAG, agents, Azure OpenAI, FinOps, observability and troubleshooting. Also in Portuguese.">
+<meta property="og:title" content="AI Infra step by step">
+<meta property="og:description" content="Interactive visual guide to AI infrastructure, in English and Portuguese.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ricmmartins.github.io/ai-infra-visual/docs/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ricmmartins.github.io/ai-infra-visual/">
+<link rel="alternate" hreflang="en" href="https://ricmmartins.github.io/ai-infra-visual/">
+<link rel="alternate" hreflang="pt-BR" href="https://ricmmartins.github.io/ai-infra-visual/pt/">
+<link rel="alternate" hreflang="x-default" href="https://ricmmartins.github.io/ai-infra-visual/">
+<meta property="og:url" content="https://ricmmartins.github.io/ai-infra-visual/">
+<meta property="og:locale" content="en_US">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3l11 6v14l-11 6-11-6V9z' fill='%233d6fd9'/%3E%3Cpath d='M16 3l11 6-11 6-11-6z' fill='%239bbcf7'/%3E%3C/svg%3E">
 <style>
 @font-face {
@@ -197,10 +203,32 @@ a.ref.b{font-weight:600;text-decoration-style:solid}
 .qz-f{margin:8px 0 0}.qz-f.ok{color:light-dark(#1f6b2f,#8fd19e)}.qz-f.no{color:light-dark(#9b2c2c,#f2a3a3)}
 @media print{.qz-c,.qz input{display:none}}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* Cabeçalho: link do repositório */
+.hr{display:flex;align-items:center;gap:10px}
+.gh{display:inline-flex;align-items:center;gap:6px;color:var(--ink);text-decoration:none;border:1.5px solid var(--ink);border-radius:6px;padding:4px 10px;font:600 13px "IBM Plex Mono",monospace;background:var(--card)}
+.gh:hover,.gh:focus-visible{background:var(--bg)}.gh svg{color:#d9a400}
+@media(max-width:520px){.gh span{display:none}}
+/* Páginas extras (glossário, novidades) */
+body.pg-on .lay,body.pg-on .bar{display:none}
+.gf{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+.gf input{flex:1 1 220px;font:inherit;font-size:15px;color:var(--ink);background:var(--card);border:1.5px solid var(--ink);border-radius:8px;padding:8px 12px}
+.gcs{display:flex;flex-wrap:wrap;gap:6px}
+.gcs button{display:inline-flex;align-items:center;gap:5px;font:600 12.5px "IBM Plex Mono",monospace;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer}
+.gcs button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.gcs button svg{width:13px;height:13px}
+.gn{font:500 12.5px "IBM Plex Mono",monospace;color:var(--mut)}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.gt{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1.5px solid var(--ink);border-radius:10px;padding:12px 14px;box-shadow:3px 3px 0 var(--ink)}
+.gt h3{margin:0 0 4px;font:700 16px "IBM Plex Mono",monospace}.gt p{margin:0;font-size:14.5px;line-height:1.55}
+.gt .gw{margin-top:8px;font-size:13px;color:var(--mut)}.gt .gw b{font-weight:600;margin-right:4px}.gt .gw a{color:inherit}
+.gi{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:8px;border:1.5px solid var(--ink);color:#13202b}
+.gi svg{width:18px;height:18px}
+.c-gpu .gi{background:#b3e063}.c-inf .gi{background:#9bbcf7}.c-rag .gi{background:#cdb0f5}.c-az .gi{background:#86dccb}.c-ops .gi{background:#f5cf7a}
+.ch{margin:18px 0}.ch h3{margin:0 0 6px;font:700 17px "IBM Plex Mono",monospace}.ch ul{margin:0;padding-left:20px}.ch li{margin:4px 0}.ch a{color:inherit}
 </style>
 </head>
 <body>
-<header><h1 id="ttl"></h1><div class="lang" role="group" aria-label="Language"><button data-l="pt">PT</button><button data-l="en">EN</button></div></header>
+<header><h1 id="ttl"></h1><div class="hr"><a id="gh" class="gh" href="https://github.com/ricmmartins/ai-infra-visual" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg><span>Star</span></a><div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="pt">PT</button></div></div></header>
 <div class="tools" role="search"><input id="q" type="search" autocomplete="off"><select id="pick"></select><div id="res" class="res"></div></div>
 <main>
 <nav id="side" aria-label="Mapa do curso / Course map"></nav>
@@ -228,9 +256,9 @@ const LV=[['Iniciante','Beginner'],['Intermediário','Intermediate'],['Avançado
 const META={why:[6,0],modes:[6,0],data:[6,1],where:[9,0],gpumem:[9,0],vmfam:[6,1],multigpu:[6,1],prefill:[5,1],batching:[7,1],rag:[6,1],agents:[7,1],deploy:[8,1],quota:[8,1],aoai:[9,2],dcgm:[5,2],evals:[8,1],finops:[9,1],trouble:[13,2],hybrid:[4,2],landing:[7,2],llmsec:[9,1],own:[12,1],engines:[11,1],llmobs:[10,1],resil:[11,2],closing:[5,0]};
 const SUB={resil:['O que falha quando uma região cai e o que fazer em cada camada: recursos em duas regiões, gateway com circuit breaker, cadeia de PTU, índice de RAG e estratégia hot/hot, hot/warm ou hot/cold.','What breaks when a region goes down and what to do at each layer: resources in two regions, a gateway with a circuit breaker, a PTU chain, the RAG index and a hot/hot, hot/warm or hot/cold strategy.'],llmobs:['Latência com tokens ao lado, tracing de ponta a ponta, conteúdo sensível nos traces, tokens por consumidor e alertas que pegam degradação.','Latency next to tokens, end-to-end tracing, sensitive content in traces, tokens per consumer and alerts that catch degradation.'],engines:['Qual engine serve cada carga, o que a quantização reduz, em que GPU ela rende e quanto de qualidade custa.','Which engine serves each workload, what quantization reduces, which GPUs it pays off on and how much quality it costs.'],own:['Quem opera cada camada quando o modelo roda na sua assinatura: GPU no AKS, KAITO, Ray com Kueue, Batch, CycleCloud e Container Apps com GPU.','Who runs each layer when the model runs in your subscription: GPUs on AKS, KAITO, Ray with Kueue, Batch, CycleCloud and Container Apps with GPUs.'],why:['Compare uma aplicação tradicional com um workload de AI e monte o modelo mental.','Compare a traditional app with an AI workload and build the mental model.'],modes:['Training, inference e agents: três cargas, três arquiteturas.','Training, inference and agents: three workloads, three architectures.'],data:['Siga o dado até a GPU e descubra por que ela fica esperando.','Follow the data to the GPU and find out why it sits waiting.'],where:['Quem opera o quê: as quatro camadas de AI no Azure, a hierarquia de recursos e um seletor para escolher por onde começar.','Who runs what: the four AI layers on Azure, the resource hierarchy and a selector to pick where to start.'],gpumem:['Veja a VRAM encher, passo a passo, até o CUDA out of memory.','Watch VRAM fill up, step by step, until CUDA out of memory.'],vmfam:['Scale-up com NVLink, scale-out com InfiniBand e as famílias de VM do Azure.','Scale-up with NVLink, scale-out with InfiniBand and Azure VM families.'],multigpu:['Precisão, memória de treino e paralelismo conforme o tamanho do modelo.','Precision, training memory and parallelism by model size.'],prefill:['Descubra onde o tempo de uma resposta realmente vai.','Find out where the time of a response really goes.'],batching:['Batching contínuo e PagedAttention: mais requisições na mesma GPU.','Continuous batching and PagedAttention: more requests on the same GPU.'],rag:['Do fluxo básico ao Graph RAG: o que cada padrão custa e entrega.','From the basic flow to Graph RAG: what each pattern costs and delivers.'],agents:['O loop do agent multiplicando chamadas, tokens e latência.','The agent loop multiplying calls, tokens and latency.'],quota:['Quota não é capacidade: os dois níveis de quota, reserva de capacidade, Reserved Instance, Spot e como garantir GPU.','Quota is not capacity: the two quota tiers, capacity reservations, Reserved Instances, Spot and how to secure GPUs.'],deploy:['Onde o dado fica, onde a inference roda e como escolher entre Global, Data Zone, Standard, Provisioned e Batch.','Where data lives, where inference runs, and how to choose between Global, Data Zone, Standard, Provisioned and Batch.'],aoai:['Throttling, TPM, PTU e a história do 429 storm.','Throttling, TPM, PTU and the story of the 429 storm.'],dcgm:['As seis dimensões de observabilidade de AI.','The six dimensions of AI observability.'],evals:['Como medir se o LLM responde bem: conjunto de avaliação, métricas, LLM como juiz, portão de qualidade e avaliação em produção.','How to measure whether the LLM answers well: evaluation set, metrics, LLM as a judge, quality gate and evaluation in production.'],finops:['Spot, PTU e custo por modo, com um simulador.','Spot, PTU and cost per mode, with a simulator.'],trouble:['Diagnostique: driver caiu, pod preso em Pending, latência alta.','Diagnose: driver down, pod stuck in Pending, high latency.'],hybrid:['Open weights e modelo gerenciado, com o router como fronteira.','Open weights and managed models, with the router as the boundary.'],landing:['Camadas de governança e as matrizes de decisão.','Governance layers and the decision matrices.'],llmsec:['Prompt injection direta e indireta, Prompt Shields, guardrails, o que o serviço faz com os seus dados e o que fica com você.','Direct and indirect prompt injection, Prompt Shields, guardrails, what the service does with your data and what stays with you.'],closing:['O que levar do guia e onde continuar: os dois livros, as quatro perguntas e como contribuir.','What to take from the guide and where to continue: the two books, the four questions and how to contribute.']};
 const UI={
-pt:{report:'Reportar erro neste passo',pricenote:'Preços copiados dos livros-base, com os valores da época em que foram escritos, em USD e aproximados. Não foram conferidos ao vivo: confirme no Azure Pricing Calculator antes de decidir.',src:'Fontes deste passo',quiz:'Teste-se',calc:'Faça a conta:',answer:'Sua resposta:',check:'Conferir',right:'Certo.',wrong:'Ainda não.',pick1:'Escolha uma opção.',num1:'Digite um número.',base:'Base da lição',ours:'Conta nossa, mostrada no texto',illus:'Valores ilustrativos ou estimativas, rotulados no texto',rev:'Atualizado em',svc:'Status dos serviços citados',verified:'Status verificado na Microsoft Learn em',gadef:'GA = a página da Learn não tem selo de Preview.',field:'Cenário de campo (ilustrativo)',prac:'Na prática',deep:'Aprofundar',lesson:'Lição',of:'de',step:'Passo',steps:'passos',inlesson:'Nesta lição',nextS:'Próximo',title:'AI Infra passo a passo',prev:'Voltar',next:'Avançar',prevL:'Lição anterior',nextL:'Próxima lição',search:'Buscar lições e conceitos…',none:'Nada encontrado.',soon:'em breve',prog:'Progresso',pick:'Lições',
+pt:{report:'Reportar erro neste passo',seen:'Aparece em',extras:'Extras',glsub:'Os termos que aparecem no guia, com uma definição curta e as lições onde cada um é explicado.',glfind:'Filtrar termos…',glcat:'Categoria',all:'Todos',chsub:'O que entrou e o que foi corrigido, por data.',star:'Star no GitHub',starl:'Abrir o repositório no GitHub para dar uma estrela',pricenote:'Preços copiados dos livros-base, com os valores da época em que foram escritos, em USD e aproximados. Não foram conferidos ao vivo: confirme no Azure Pricing Calculator antes de decidir.',src:'Fontes deste passo',quiz:'Teste-se',calc:'Faça a conta:',answer:'Sua resposta:',check:'Conferir',right:'Certo.',wrong:'Ainda não.',pick1:'Escolha uma opção.',num1:'Digite um número.',base:'Base da lição',ours:'Conta nossa, mostrada no texto',illus:'Valores ilustrativos ou estimativas, rotulados no texto',rev:'Atualizado em',svc:'Status dos serviços citados',verified:'Status verificado na Microsoft Learn em',gadef:'GA = a página da Learn não tem selo de Preview.',field:'Cenário de campo (ilustrativo)',prac:'Na prática',deep:'Aprofundar',lesson:'Lição',of:'de',step:'Passo',steps:'passos',inlesson:'Nesta lição',nextS:'Próximo',title:'AI Infra passo a passo',prev:'Voltar',next:'Avançar',prevL:'Lição anterior',nextL:'Próxima lição',search:'Buscar lições e conceitos…',none:'Nada encontrado.',soon:'em breve',prog:'Progresso',pick:'Lições',
 credit:'Inspirado no curso <a href="https://designed-to-scale.vercel.app/" rel="noopener">System Design</a>, de Dilum Sanjaya. Conteúdo baseado em <a href="https://github.com/ricmmartins/ai-for-infra-pros" rel="noopener">AI for Infra Pros</a> e <a href="https://github.com/ricmmartins/ai-infrastructure-for-architects" rel="noopener">AI for Architects</a>.'},
-en:{report:'Report an error in this step',pricenote:'Prices copied from the source books, at the values of when they were written, in USD and approximate. They were not checked live: confirm in the Azure Pricing Calculator before deciding.',src:'Sources for this step',quiz:'Test yourself',calc:'Do the math:',answer:'Your answer:',check:'Check',right:'Correct.',wrong:'Not yet.',pick1:'Pick an option.',num1:'Enter a number.',base:'Lesson base',ours:'Our math, shown in the text',illus:'Illustrative values or estimates, labeled in the text',rev:'Updated',svc:'Status of the services cited',verified:'Status checked on Microsoft Learn on',gadef:'GA = the Learn page carries no Preview label.',field:'Field scenario (illustrative)',prac:'In practice',deep:'Go deeper',lesson:'Lesson',of:'of',step:'Step',steps:'steps',inlesson:'In this lesson',nextS:'Next',title:'AI Infra step by step',prev:'Back',next:'Next',prevL:'Previous lesson',nextL:'Next lesson',search:'Search lessons and concepts…',none:'Nothing found.',soon:'coming soon',prog:'Progress',pick:'Lessons',
+en:{report:'Report an error in this step',seen:'Appears in',extras:'Extras',glsub:'The terms used in the guide, with a short definition and the lessons where each one is explained.',glfind:'Filter terms…',glcat:'Category',all:'All',chsub:'What was added and what was fixed, by date.',star:'Star on GitHub',starl:'Open the repository on GitHub to give it a star',pricenote:'Prices copied from the source books, at the values of when they were written, in USD and approximate. They were not checked live: confirm in the Azure Pricing Calculator before deciding.',src:'Sources for this step',quiz:'Test yourself',calc:'Do the math:',answer:'Your answer:',check:'Check',right:'Correct.',wrong:'Not yet.',pick1:'Pick an option.',num1:'Enter a number.',base:'Lesson base',ours:'Our math, shown in the text',illus:'Illustrative values or estimates, labeled in the text',rev:'Updated',svc:'Status of the services cited',verified:'Status checked on Microsoft Learn on',gadef:'GA = the Learn page carries no Preview label.',field:'Field scenario (illustrative)',prac:'In practice',deep:'Go deeper',lesson:'Lesson',of:'of',step:'Step',steps:'steps',inlesson:'In this lesson',nextS:'Next',title:'AI Infra step by step',prev:'Back',next:'Next',prevL:'Previous lesson',nextL:'Next lesson',search:'Search lessons and concepts…',none:'Nothing found.',soon:'coming soon',prog:'Progress',pick:'Lessons',
 credit:'Inspired by the <a href="https://designed-to-scale.vercel.app/" rel="noopener">System Design</a> course by Dilum Sanjaya. Content based on <a href="https://github.com/ricmmartins/ai-for-infra-pros" rel="noopener">AI for Infra Pros</a> and <a href="https://github.com/ricmmartins/ai-infrastructure-for-architects" rel="noopener">AI for Architects</a>.'}};
 const PRICED=s=>/(US\$ ?|\$)\d/.test([].concat(s.p||[],s.key||'',s.warn||'',s.field||[],s.prac||[],s.deep||[]).join(' '));
 const REPORT=s=>{if(!cur)return'';const w=cur.id+' / '+(idx+1)+' ('+LANG.toUpperCase()+') '+s.h,u='https://github.com/'+REPO+'/issues/new?template=erro-no-conteudo.yml&title='+encodeURIComponent('[erro] '+w)+'&onde='+encodeURIComponent(w+' | '+location.href);return'<p class="report"><a href="'+u+'" target="_blank" rel="noopener">'+U('report')+'</a></p>'};
@@ -296,7 +324,8 @@ const LESSONS={},EN={};let cur=null,idx=0;
 const $=s=>document.querySelector(s);
 const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-let LANG=ld('aiv-lang',null)||((navigator.language||'').startsWith('pt')?'pt':'en');
+const PTPATH=/\/pt\/(index\.html)?$/.test(location.pathname);let LANG=PTPATH?'pt':'en';
+const LANGURL=l=>{const p=location.pathname,base=p.replace(/pt\/(index\.html)?$/,'').replace(/index\.html$/,''),file=location.protocol==='file:';return base+(l==='pt'?'pt/':'')+(file?'index.html':'')+location.search+location.hash};
 const S=(pt,en)=>LANG==='en'?en:pt;
 const U=k=>UI[LANG][k];
 const reg=l=>{LESSONS[l.id]=l};
@@ -316,11 +345,13 @@ function buildNav(){
    h+=ok?'<a href="#'+p[0]+'" class="'+(cur&&cur.id===p[0]?'on ':'')+(d.has(p[0])?'done':'')+'">'+t+'</a>':'<div>'+t+' ('+U('soon')+')</div>';
    o+='<option value="'+p[0]+'"'+(ok?'':' disabled')+(cur&&cur.id===p[0]?' selected':'')+'>'+(d.has(p[0])?'✓ ':'')+t+(ok?'':' ('+U('soon')+')')+'</option>'});
   o+='</optgroup>'});
+ const xs=Object.keys(PAGES);h+='<b>'+U('extras')+'</b>'+xs.map(k=>'<a href="#'+k+'" class="'+(PAGE===k?'on':'')+'">'+PAGES[k].t[LANG==='en'?1:0]+'</a>').join('');o+='<optgroup label="'+U('extras')+'">'+xs.map(k=>'<option value="'+k+'"'+(PAGE===k?' selected':'')+'>'+PAGES[k].t[LANG==='en'?1:0]+'</option>').join('')+'</optgroup>';
  $('#side').innerHTML=h;$('#pick').innerHTML=o}
 function chrome(){
  document.documentElement.lang=LANG==='en'?'en':'pt-BR';document.title=U('title');$('#ttl').textContent=U('title');
  $('#q').placeholder=U('search');$('#q').setAttribute('aria-label',U('search'));$('#pick').setAttribute('aria-label',U('pick'));$('footer').innerHTML=U('credit');
- document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===LANG))}
+ document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===LANG));
+ {const g=$('#gh');if(g){g.querySelector('span').textContent=U('star');g.setAttribute('aria-label',U('starl'))}}}
 function head(){
  const p=PLAN.find(x=>x[0]===cur.id),mi=p[1],same=PLAN.filter(x=>x[1]===mi),k=same.indexOf(p)+1,m=META[cur.id]||[8,1],n=STEPS(cur).length,en=LANG==='en'?1:0;
  $('#lh').innerHTML='<div class="bc">0'+(mi+1)+'. '+MODS[mi][en]+' <i>/</i> '+U('lesson')+' '+k+' '+U('of')+' '+same.length+'</div><h2>'+ttl(p)+'</h2><div class="bd"><span class="b bt">'+IC.clock+m[0]+' min</span><span class="b bl l'+m[1]+'">'+IC.bars+LV[m[1]][en]+'</span><span class="b bs">'+IC.list+n+' '+U('steps')+'</span><span class="b br">'+IC.check+U('rev')+' '+fmtD(REV[cur.id]||VERIF)+'</span></div><p class="sb">'+(SUB[cur.id]||['',''])[en]+'</p>'}
@@ -340,15 +371,15 @@ function draw(){
  if(idx===last){const d=doneSet();d.add(cur.id);sv('aiv-done',[...d])}
  buildNav();cur.update(idx)}
 function open(id,at){
- const L=LESSONS[id];if(!L)return;cur=L;const n=STEPS(L).length;
+ const L=LESSONS[id];if(!L)return;closePage();cur=L;const n=STEPS(L).length;
  idx=at==='last'?n-1:at!=null?Math.min(at,n-1):(posOf(id)<n-1?posOf(id):0);
  $('#stage').innerHTML='';L.mount($('#stage'));draw();scrollTo(0,0);
 }
 let push=false;
 function go(d){
- const n=idx+d;if(n>=0&&n<STEPS(cur).length){idx=n;push=true;draw();return}
+ if(!cur)return;const n=idx+d;if(n>=0&&n<STEPS(cur).length){idx=n;push=true;draw();return}
  const list=ids(),nb=list[list.indexOf(cur.id)+d];if(nb){push=true;open(nb,d<0?'last':0)}}
-function setLang(l){LANG=l;sv('aiv-lang',l);chrome();if(cur){$('#stage').innerHTML='';cur.mount($('#stage'));draw()}}
+function setLang(l){LANG=l;sv('aiv-lang',l);try{history.replaceState(null,'',LANGURL(l))}catch(e){}chrome();if(PAGE)openPage(PAGE);else if(cur){$('#stage').innerHTML='';cur.mount($('#stage'));draw()}}
 function search(v){
  const t=v.trim().toLowerCase(),out=[];if(!t)return out;
  PLAN.forEach(p=>{const L=LESSONS[p[0]],name=ttl(p);
@@ -369,7 +400,7 @@ function start(){
  $('#res').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#q').value='';showRes();push=true;open(b.dataset.id,+b.dataset.i)};
  document.addEventListener('click',e=>{if(!e.target.closest('.tools'))$('#res').style.display='none'});
  addEventListener('keydown',e=>{if(['INPUT','SELECT'].includes(e.target.tagName))return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
- const route=()=>{const[h,n]=location.hash.slice(1).split('/'),st=n&&+n>0?+n-1:null;if(cur&&cur.id===h&&st!=null){idx=Math.min(st,STEPS(cur).length-1);draw();return}open(LESSONS[h]?h:ids()[0],LESSONS[h]?st:null)};
+ const route=()=>{const[h,n]=location.hash.slice(1).split('/'),st=n&&+n>0?+n-1:null;if(PAGES[h]){openPage(h);return}if(cur&&cur.id===h&&st!=null){idx=Math.min(st,STEPS(cur).length-1);draw();return}open(LESSONS[h]?h:ids()[0],LESSONS[h]?st:null)};
  addEventListener('hashchange',route);route()}
 </script>
 <script>
@@ -381,7 +412,8 @@ const pal=h=>['hsl('+h+' 72% 74%)','hsl('+h+' 62% 57%)','hsl('+h+' 56% 43%)'];
 const COL={req:'#f08a3c',data:'#2f7fe0',doc:'#e6b422',ans:'#2fa36b',plan:'#9a63e0',warn:'#d64545'};
 const mk=(t,a,h)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(h)e.innerHTML=h;return e};
 const proj=(x,y)=>[OX+(x-y)*TW/2,OY+(x+y)*TH/2];
-const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// Com 'reduzir movimento' no sistema, a cena começa parada; o botão Play liga a animação (e a escolha vale para as próximas cenas).
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;let motionOK=(()=>{try{return localStorage.getItem('aiv-motion')==='1'}catch(e){return false}})();
 let active=null;
 function block(n,k){const s=n.s||k.s,a=s*TW/2,b=s*TH/2,h=n.h||k.h,g=mk('g',{class:'nd'});
  g.innerHTML='<polygon points="'+(-a)+','+(-h)+' 0,'+(-h+b)+' 0,'+b+' '+(-a)+',0" fill="'+k.c[1]+'"/><polygon points="'+a+','+(-h)+' 0,'+(-h+b)+' 0,'+b+' '+a+',0" fill="'+k.c[2]+'"/><polygon class="tp" points="0,'+(-h-b)+' '+a+','+(-h)+' 0,'+(-h+b)+' '+(-a)+','+(-h)+'" fill="'+k.c[0]+'"/>'+(k.p?'<circle cx="0" cy="'+(-h-9)+'" r="7.5" fill="'+k.c[0]+'" stroke="'+k.c[2]+'" stroke-width="1.5"/>':'')+'<g class="lb"></g><g class="tg"></g>';
@@ -390,8 +422,8 @@ function mount(host){
  active&&active.stop();
  host.innerHTML='<div class="sc"><div class="chips"></div><svg viewBox="40 50 342 212" role="img"><g class="lk"></g><g class="ly"></g><g class="dt"></g></svg><div class="cap"></div><div class="ctl"><div class="lg"></div><div class="ib"><button class="rp"></button><button class="ps"></button><button class="fb"></button></div></div></div>';
  const q=x=>host.querySelector(x),svg=q('svg'),lk=q('.lk'),ly=q('.ly'),dt=q('.dt'),nodes=new Map();
- let flows=[],paused=false,raf=0,last=0;
- q('.rp').innerHTML=IC.replay;q('.rp').setAttribute('aria-label',S('Repetir','Replay'));q('.ps').innerHTML=IC.pause;q('.ps').setAttribute('aria-label',S('Pausar','Pause'));q('.fb').innerHTML=IC.full;q('.fb').setAttribute('aria-label',S('Tela cheia','Fullscreen'));
+ let flows=[],paused=false,raf=0,last=0,reduce=RM&&!motionOK;
+ q('.rp').innerHTML=IC.replay;q('.rp').setAttribute('aria-label',S('Repetir','Replay'));q('.ps').innerHTML=reduce?IC.play:IC.pause;q('.ps').setAttribute('aria-label',reduce?S('Animar','Animate'):S('Pausar','Pause'));q('.fb').innerHTML=IC.full;q('.fb').setAttribute('aria-label',S('Tela cheia','Fullscreen'));
  const pts=f=>f.path.map(id=>{const o=nodes.get(id);return o?[o.x,o.y-o.h*.55]:null}).filter(Boolean);
  const at=(P,d)=>{for(let i=0;i<P.length-1;i++){const l=Math.hypot(P[i+1][0]-P[i][0],P[i+1][1]-P[i][1]);if(d<=l||i===P.length-2){const t=Math.min(1,d/l);return[P[i][0]+(P[i+1][0]-P[i][0])*t,P[i][1]+(P[i+1][1]-P[i][1])*t]}d-=l}return P[0]};
  const plen=P=>P.reduce((s,p,i)=>i?s+Math.hypot(p[0]-P[i-1][0],p[1]-P[i-1][1]):0,0);
@@ -437,7 +469,7 @@ function mount(host){
   q('.chips').innerHTML=(d.chips||[]).map(c=>'<div class="chip '+(c[2]||'')+'"><span>'+ico(c[0],c[3])+c[0]+'</span><b>'+c[1]+'</b></div>').join('');
   q('.cap').innerHTML=d.caption?'<b>'+S('Neste passo','In this step')+'</b>'+d.caption:'';{const lab=id=>{const n=d.nodes.find(x=>x.id===id);return n&&(n.label||n.tag)||''},nl=d.nodes.filter(n=>n.label||n.tag).map(n=>(n.label||'')+(n.tag?(n.label?' (':'')+n.tag+(n.label?')':''):'')+(n.hl?' ['+S('em destaque','highlighted')+']':'')),ln=(d.links||[]).map(([x,y])=>[lab(x),lab(y)]).filter(p=>p[0]&&p[1]).map(p=>p[0]+' → '+p[1]),fl=(d.flows||[]).filter(f=>f.name).map(f=>f.name+': '+f.path.map(lab).filter(Boolean).join(' → '));svg.setAttribute('aria-label',[String(d.caption||'').replace(/\.\s*$/,''),nl.length?S('Elementos: ','Elements: ')+nl.join(', '):'',ln.length?S('Ligações: ','Connections: ')+ln.join('; '):'',fl.length?S('Fluxos: ','Flows: ')+fl.join('; '):''].filter(Boolean).join('. '))}
   q('.lg').innerHTML=flows.filter(f=>f.name).map(f=>'<span><i style="--c:'+(COL[f.color]||f.color)+'"></i>'+f.name+'</span>').join('')}
- q('.ps').onclick=()=>{paused=!paused;q('.ps').innerHTML=paused?IC.play:IC.pause;q('.ps').setAttribute('aria-label',paused?S('Continuar','Resume'):S('Pausar','Pause'))};
+ q('.ps').onclick=()=>{if(reduce){reduce=false;motionOK=true;try{localStorage.setItem('aiv-motion','1')}catch(e){}dt.innerHTML='';flows.forEach(f=>{f.acc=f.every||800;f.dots=[]});raf=requestAnimationFrame(t=>{last=t;tick(t)});q('.ps').innerHTML=IC.pause;q('.ps').setAttribute('aria-label',S('Pausar','Pause'));return}paused=!paused;q('.ps').innerHTML=paused?IC.play:IC.pause;q('.ps').setAttribute('aria-label',paused?S('Continuar','Resume'):S('Pausar','Pause'))};
  q('.fb').onclick=()=>host.classList.toggle('full');host.onkeydown=e=>{if(e.key==='Escape')host.classList.remove('full')};
  q('.rp').onclick=()=>{dt.innerHTML='';flows.forEach(f=>{f.acc=f.every||800;f.dots=[]});[...nodes.values()].forEach((o,i)=>{o.g.style.opacity=0;setTimeout(()=>{o.g.style.opacity=1},120+(o.delay||i*90))})};
  const api={set,stop(){cancelAnimationFrame(raf)}};active=api;if(!reduce)raf=requestAnimationFrame(t=>{last=t;tick(t)});return api}
@@ -1187,6 +1219,94 @@ en:[{q:'An APIM pool has region A at priority 1 and B at priority 2. The circuit
  {q:'Chat failed over to region B, but RAG search fails there. The index is synced. What is most likely missing?',o:['More replicas in region A','An embedding model reachable in region B','A Global Standard deployment'],a:1,e:'If the vectorizer gets no response from the embedding model, the whole query fails, with no fallback to keyword search. The embedding model has to exist in the secondary region too.'},
  {q:'Which strategy does Learn associate with 30 minutes to 2 hours of recovery, with the essentials (such as models) ready in the secondary region?',o:['Hot/hot','Hot/warm','Hot/cold'],a:1,e:'Hot/hot recovers in minutes and costs the most; hot/cold takes 2 to 8 hours and costs the least. Hot/warm sits in between.'}]}
 };
+</script>
+<script>
+// Páginas que não são lições: glossário visual (#glossary) e novidades (#changes).
+// Os links "aparece em" do glossário são calculados do conteúdo das lições, então acompanham o texto sem manutenção à parte.
+const GCAT=[['gpu',['GPU e compute','GPU and compute'],'chip'],['inf',['Inferência','Inference'],'zap'],['rag',['RAG e agentes','RAG and agents'],'book'],['az',['Azure','Azure'],'server'],['ops',['Operação','Operations'],'gauge']];
+// [termo, categoria, [definição PT, definição EN], palavras para achar o termo nas lições]
+const GLOSS=[
+['HBM','gpu',['A memória de alta banda que fica junto do chip da GPU. É onde moram os pesos e o KV cache durante a inferência, e costuma ser o recurso mais escasso.','The high-bandwidth memory next to the GPU chip. It holds the weights and the KV cache during inference, and is usually the scarcest resource.'],['HBM']],
+['CUDA OOM','gpu',['Erro de falta de memória na GPU. Aparece quando pesos, KV cache e overhead somados passam do que a HBM comporta.','Out-of-memory error on the GPU. It shows up when weights, KV cache and overhead together exceed what the HBM can hold.'],['OOM']],
+['NVLink','gpu',['Ligação de alta banda entre GPUs do mesmo servidor. É o que torna viável dividir um modelo entre as GPUs de um nó.','A high-bandwidth link between GPUs in the same server. It is what makes splitting a model across a node\'s GPUs practical.'],['NVLink']],
+['InfiniBand','gpu',['Rede de baixa latência entre servidores, usada para treino e inferência com várias máquinas. Nas VMs ND do Azure, cada GPU tem o seu link.','Low-latency network between servers, used for multi-node training and inference. On Azure ND VMs, each GPU has its own link.'],['InfiniBand']],
+['Tensor parallelism','gpu',['Dividir cada camada do modelo entre várias GPUs, que trabalham juntas a cada token. Exige interconexão rápida, normalmente NVLink.','Splitting each model layer across several GPUs that work together on every token. It needs a fast interconnect, usually NVLink.'],['tensor parallel']],
+['Data parallelism','gpu',['Cada GPU tem uma cópia do modelo e processa uma parte dos dados; os gradientes são sincronizados a cada passo do treino.','Each GPU has a copy of the model and processes part of the data; gradients are synchronized at every training step.'],['data parallel','DP']],
+['MIG','gpu',['Multi-Instance GPU: divide uma A100 ou H100 em instâncias isoladas, cada uma com a sua fatia de memória e compute.','Multi-Instance GPU: splits an A100 or H100 into isolated instances, each with its own slice of memory and compute.'],['MIG']],
+['Compute capability','gpu',['O número que identifica a geração de uma GPU NVIDIA (8.0 é Ampere, 9.0 é Hopper). Ferramentas como o KAITO e alguns formatos de quantização exigem um mínimo.','The number that identifies an NVIDIA GPU generation (8.0 is Ampere, 9.0 is Hopper). Tools such as KAITO and some quantization formats require a minimum.'],['compute capability']],
+['DCGM','gpu',['Data Center GPU Manager, da NVIDIA: coleta utilização, memória, temperatura e erros das GPUs para monitoramento.','NVIDIA Data Center GPU Manager: collects GPU utilization, memory, temperature and errors for monitoring.'],['DCGM']],
+['Token','inf',['O pedaço de texto que o modelo lê e gera, em média menor que uma palavra. Custo, quota e latência são medidos em tokens.','The piece of text the model reads and writes, on average smaller than a word. Cost, quota and latency are measured in tokens.'],['token']],
+['Prefill','inf',['A fase em que o modelo processa o prompt inteiro de uma vez. É limitada por compute e define o tempo até o primeiro token.','The phase where the model processes the whole prompt at once. It is compute-bound and sets the time to first token.'],['prefill']],
+['Decode','inf',['A fase em que o modelo gera um token por vez. É limitada pela leitura de memória e define o ritmo da resposta.','The phase where the model generates one token at a time. It is bound by memory reads and sets the pace of the answer.'],['decode']],
+['KV cache','inf',['A memória que guarda o que o modelo já calculou para cada token da conversa. Cresce com o contexto e com o número de requisições simultâneas.','The memory that keeps what the model already computed for each token in the conversation. It grows with context and with the number of concurrent requests.'],['KV cache']],
+['TTFT','inf',['Time to first token: o tempo entre enviar o prompt e receber o primeiro token. É o que o usuário sente como "demora para começar".','Time to first token: the time from sending the prompt to receiving the first token. It is what users feel as "slow to start".'],['TTFT']],
+['TBT / TPOT','inf',['O tempo entre um token e o próximo durante a geração. Multiplicado pelos tokens gerados, explica a maior parte da latência total.','The time between one token and the next during generation. Multiplied by the tokens generated, it explains most of the total latency.'],['TBT','tempo entre tokens','time between tokens']],
+['Continuous batching','inf',['O servidor troca requisições no lote a cada passo de decode: quem termina libera a vaga na hora para quem está na fila.','The server swaps requests in the batch at every decode step: whoever finishes frees the slot right away for whoever is waiting.'],['batching contínuo','continuous batching']],
+['PagedAttention','inf',['Técnica que guarda o KV cache em blocos pequenos alocados sob demanda, como a memória virtual de um sistema operacional. Reduz o desperdício, não o KV necessário.','A technique that stores the KV cache in small blocks allocated on demand, like an operating system\'s virtual memory. It cuts waste, not the KV needed.'],['PagedAttention']],
+[['Quantização','Quantization'],'inf',['Guardar pesos, ativações ou KV cache com menos bits (FP8, INT8, INT4). Economiza memória e às vezes compute, com algum custo de qualidade a medir.','Storing weights, activations or KV cache with fewer bits (FP8, INT8, INT4). It saves memory and sometimes compute, at a quality cost you have to measure.'],['quantiz']],
+[['Engine de inferência','Inference engine'],'inf',['O software que serve o modelo: recebe requisições, monta lotes, gerencia o KV cache e devolve tokens. Exemplos: vLLM, SGLang, TensorRT-LLM.','The software that serves the model: it takes requests, builds batches, manages the KV cache and returns tokens. Examples: vLLM, SGLang, TensorRT-LLM.'],['vLLM','engine']],
+[['Janela de contexto','Context window'],'inf',['Quantos tokens o modelo considera de uma vez, somando prompt e resposta. Mais contexto significa mais KV cache por requisição.','How many tokens the model considers at once, counting prompt and answer. More context means more KV cache per request.'],['contexto','context']],
+['Embedding','rag',['Um vetor de números que representa o significado de um texto. Textos parecidos ficam próximos, o que permite a busca vetorial.','A vector of numbers that represents the meaning of a text. Similar texts end up close together, which enables vector search.'],['embedding']],
+[['Busca híbrida','Hybrid search'],'rag',['Combina busca por palavra-chave com busca vetorial e junta os resultados. Costuma acertar mais que cada uma sozinha.','Combines keyword search with vector search and merges the results. It usually beats either one alone.'],['híbrid','hybrid']],
+['RAG','rag',['Retrieval-augmented generation: buscar documentos relevantes e colocá-los no prompt, para o modelo responder com base neles.','Retrieval-augmented generation: fetching relevant documents and putting them in the prompt, so the model answers from them.'],['RAG']],
+[['Agente','Agent'],'rag',['Um sistema em que o modelo decide os próximos passos e chama ferramentas em loop até concluir a tarefa. Cada volta custa tokens e latência.','A system where the model decides the next steps and calls tools in a loop until the task is done. Every turn costs tokens and latency.'],['agent']],
+['Tool call','rag',['Quando o modelo pede para executar uma função externa (buscar, consultar uma API, gravar). A aplicação executa e devolve o resultado.','When the model asks to run an external function (search, call an API, write). The application runs it and returns the result.'],['tool']],
+['Prompt injection','rag',['Texto escondido numa entrada (documento, e-mail, página) que tenta mudar as instruções do modelo. É o risco número um de apps com LLM.','Text hidden in an input (document, email, web page) that tries to change the model\'s instructions. It is the top risk for LLM apps.'],['injection']],
+['Guardrail','rag',['Controle que verifica entradas e saídas do modelo, como filtros de conteúdo e detecção de prompt injection.','A control that checks model inputs and outputs, such as content filters and prompt injection detection.'],['guardrail']],
+[['LLM como juiz','LLM as a judge'],'rag',['Usar um modelo para dar nota às respostas de outro. Escala a avaliação, mas tem vieses que precisam ser calibrados contra pessoas.','Using one model to score another\'s answers. It scales evaluation, but has biases you must calibrate against people.'],['juiz','judge']],
+['PTU','az',['Provisioned throughput unit: capacidade reservada de um modelo no Foundry, com latência mais previsível. Cobra por hora, usada ou não.','Provisioned throughput unit: reserved capacity for a model in Foundry, with more predictable latency. Billed by the hour, used or not.'],['PTU']],
+['TPM / RPM','az',['Tokens e requisições por minuto: as medidas de quota dos deployments Standard. Passou do limite, a resposta é 429.','Tokens and requests per minute: the quota measures for Standard deployments. Past the limit, the answer is a 429.'],['TPM']],
+['429','az',['O código HTTP de "requisições demais". Vem com Retry-After, que diz quanto esperar antes de tentar de novo.','The HTTP code for "too many requests". It comes with Retry-After, which says how long to wait before trying again.'],['429']],
+[['Global, Data Zone e Regional','Global, Data Zone and Regional'],'az',['Os escopos de processamento de um deployment no Foundry: qualquer região, uma zona (EUA, UE ou APAC) ou a geografia escolhida.','The processing scopes of a Foundry deployment: any region, a zone (US, EU or APAC) or the chosen geography.'],['Data Zone']],
+['Managed compute','az',['Tipo de deployment do Foundry que hospeda modelos abertos em GPUs dedicadas, com runtime operado pela Microsoft e cobrança por hora de GPU.','A Foundry deployment type that hosts open models on dedicated GPUs, with a Microsoft-run runtime and per-GPU-hour billing.'],['managed compute']],
+['KAITO','az',['O AI toolchain operator do AKS: a partir de um recurso Workspace, cria o node pool de GPU e sobe o modelo com vLLM e API compatível com OpenAI.','The AKS AI toolchain operator: from a Workspace resource, it creates the GPU node pool and starts the model with vLLM and an OpenAI-compatible API.'],['KAITO']],
+['Spillover','az',['Quando o PTU esgota, o excesso vai para um deployment Standard em vez de virar 429. Cobra por token o que transbordou.','When the PTU runs out, the excess goes to a Standard deployment instead of becoming a 429. The overflow is billed per token.'],['spillover']],
+['Circuit breaker','az',['Regra do gateway que para de mandar tráfego a um backend depois de várias falhas, por um tempo, e manda para outro.','A gateway rule that stops sending traffic to a backend after several failures, for a while, and sends it elsewhere.'],['circuit breaker']],
+[['Quota x capacidade','Quota vs capacity'],'ops',['Quota é o limite que você pode pedir; capacidade é a GPU existir na região na hora. Ter quota não garante capacidade.','Quota is the limit you may ask for; capacity is the GPU existing in the region at that moment. Having quota does not guarantee capacity.'],['quota']],
+['Spot','ops',['VMs com desconto que o Azure pode retirar a qualquer momento. Servem para cargas que aguentam interrupção, com checkpoint.','Discounted VMs that Azure can take back at any time. They suit workloads that tolerate interruption, with checkpoints.'],['Spot']],
+['Checkpoint','ops',['Uma cópia do estado do treino salva de tempos em tempos, para retomar de onde parou depois de uma falha.','A copy of the training state saved periodically, to resume from where it stopped after a failure.'],['checkpoint']],
+['p95','ops',['O valor abaixo do qual ficam 95% das medidas. Mostra a experiência dos usuários mais afetados, que a média esconde.','The value below which 95% of measurements fall. It shows the experience of the most affected users, which the average hides.'],['p95']],
+[['Trace e span','Traces and spans'],'ops',['Um trace é o caminho de uma requisição pelo sistema; cada operação dentro dele (busca, modelo, tool) é um span, com início, fim e atributos.','A trace is a request\'s path through the system; each operation in it (search, model, tool) is a span, with start, end and attributes.'],['trace','span']],
+[['RTO e RPO','RTO and RPO'],'ops',['RTO é quanto tempo o sistema pode ficar fora; RPO é quanto dado se aceita perder. Os dois decidem a estratégia de recuperação.','RTO is how long the system may be down; RPO is how much data you accept losing. Together they decide the recovery strategy.'],['RTO']],
+['Landing zone','ops',['A base de assinaturas, rede, identidade e políticas sobre a qual as cargas são implantadas, com guardrails desde o início.','The foundation of subscriptions, network, identity and policies that workloads are deployed onto, with guardrails from day one.'],['landing zone']]];
+// Novidades. Datas e itens vêm do histórico de commits do repositório.
+const CHG=[
+['2026-12-01',[['Glossário visual, esta página de novidades e endereço próprio por idioma (inglês na raiz, português em /pt/).','Visual glossary, this changelog page and a separate address per language (English at the root, Portuguese at /pt/).',''],
+ ['Simulador de fila e batching no passo 7 de Batching e PagedAttention.','Queue and batching simulator in step 7 of Batching and PagedAttention.','batching/7'],
+ ['Lição nova: Resiliência multi-região.','New lesson: Multi-region resilience.','resil'],['Lição nova: Observabilidade de LLM.','New lesson: LLM observability.','llmobs'],['Lição nova: Engines e quantização.','New lesson: Engines and quantization.','engines'],
+ ['Lição nova: Infraestrutura própria (AKS, KAITO, Ray, Batch e Container Apps).','New lesson: Your own infrastructure (AKS, KAITO, Ray, Batch and Container Apps).','own'],
+ ['O repositório passou a se chamar ai-infra-visual.','The repository was renamed to ai-infra-visual.',''],['Preço da NV36ads A10 v5 corrigido para US$ 3,20/h.','NV36ads A10 v5 price corrected to US$3.20/h.','vmfam'],
+ ['Lições novas: Avaliação e qualidade; Segurança de LLM e responsabilidade compartilhada.','New lessons: Evaluation and quality; LLM security and shared responsibility.','evals'],
+ ['Descrição das cenas para leitores de tela e teste de acessibilidade (axe) no CI.','Scene descriptions for screen readers and accessibility testing (axe) in CI.',''],['"Teste-se" no fim de seis lições.','"Test yourself" at the end of six lessons.','gpumem']]],
+['2026-11-30',[['Comparador token × GPU-hora na lição de FinOps.','Token vs GPU-hour comparator in the FinOps lesson.','finops'],['Estimador de GPUs por modelo na lição de memória de GPU.','GPUs-per-model estimator in the GPU memory lesson.','gpumem/7'],
+ ['Lições novas: Onde cada coisa vive no Azure; Tipos de deployment e residência; Quota, capacidade e reservas.','New lessons: Where everything lives on Azure; Deployment types and residency; Quota, capacity and reservations.','where'],
+ ['Datas de revisão, fontes por passo e status dos serviços verificados na Microsoft Learn.','Review dates, per-step sources and service statuses checked on Microsoft Learn.',''],['Fatos de GPU, storage, deployment e scheduler alinhados à Microsoft Learn.','GPU, storage, deployment and scheduler facts aligned with Microsoft Learn.',''],['Primeira versão pública.','First public release.','']]]];
+const PAGES={glossary:{t:['Glossário visual','Visual glossary']},changes:{t:['Novidades','What\'s new']}};
+let PAGE=null,GQ='',GC='';
+// Lições onde o termo aparece: primeiro as que têm o termo no título de um passo, depois as que o citam no texto.
+function gWhere(keys){const hit=[],K=keys.map(k=>k.toLowerCase()),has=x=>K.some(k=>x.toLowerCase().includes(k));
+ PLAN.forEach((p,pi)=>{const L=LESSONS[p[0]];if(!L)return;const ss=STEPS(L);let best=null;
+  ss.forEach((s,i)=>{if(best&&best[0]===2)return;if(has(s.h))best=[2,i];else if(!best&&has([].concat(s.p||[],s.key||'',s.warn||'',s.prac||[]).join(' ')))best=[1,i]});
+  if(best)hit.push([best[0],pi,p[0],best[1],ttl(p)])});
+ return hit.sort((a,b)=>b[0]-a[0]||a[1]-b[1]).slice(0,3).map(h=>[h[2],h[3],h[4]])}
+const gName=(g,en)=>Array.isArray(g[0])?g[0][en]:g[0];
+function gRender(){const en=LANG==='en'?1:0,q=GQ.trim().toLowerCase();
+ const items=GLOSS.filter(g=>(!GC||g[1]===GC)&&(!q||(gName(g,en)+' '+g[2][en]).toLowerCase().includes(q))).sort((a,b)=>gName(a,en).localeCompare(gName(b,en),en?'en':'pt'));
+ $('#gl').innerHTML=items.length?items.map(g=>{const c=GCAT.find(x=>x[0]===g[1]),w=gWhere(g[3]);
+  return'<article class="gt c-'+g[1]+'"><div class="gi">'+IC[c[2]]+'</div><div><h3>'+gName(g,en)+'</h3><p>'+g[2][en]+'</p>'+(w.length?'<p class="gw"><b>'+U('seen')+'</b> '+w.map(x=>'<a href="#'+x[0]+'/'+(x[1]+1)+'">'+x[2]+'</a>').join(' · ')+'</p>':'')+'</div></article>'}).join(''):'<p class="sb">'+U('none')+'</p>';
+ $('#gn').textContent=items.length+' / '+GLOSS.length}
+function openPage(id){
+ PAGE=id;cur=null;const en=LANG==='en'?1:0;document.body.classList.add('pg-on');
+ $('#lh').innerHTML='<div class="bc">'+U('extras')+'</div><h2>'+PAGES[id].t[en]+'</h2>';
+ if(id==='glossary'){
+  $('#lh').innerHTML+='<p class="sb">'+U('glsub')+'</p><div class="gf"><input id="gq" type="search" autocomplete="off" aria-label="'+U('glfind')+'" placeholder="'+U('glfind')+'" value="'+ESC(GQ)+'"><div class="gcs" role="group" aria-label="'+U('glcat')+'"><button data-c="" aria-pressed="'+(!GC)+'">'+U('all')+'</button>'+GCAT.map(c=>'<button data-c="'+c[0]+'" aria-pressed="'+(GC===c[0])+'">'+IC[c[2]]+c[1][en]+'</button>').join('')+'</div><span id="gn" class="gn"></span></div><div id="gl" class="gl"></div>';
+  $('#gq').oninput=e=>{GQ=e.target.value;gRender()};
+  $('#lh').querySelectorAll('.gcs button').forEach(b=>b.onclick=()=>{GC=b.dataset.c;$('#lh').querySelectorAll('.gcs button').forEach(x=>x.setAttribute('aria-pressed',x===b));gRender()});
+  gRender()}
+ else $('#lh').innerHTML+='<p class="sb">'+U('chsub')+'</p>'+CHG.map(d=>'<section class="ch"><h3>'+fmtD(d[0])+'</h3><ul>'+d[1].map(x=>'<li>'+(x[2]?'<a href="#'+x[2]+'">'+x[en]+'</a>':x[en])+'</li>').join('')+'</ul></section>').join('');
+ {const h='#'+id;if(location.hash!==h)try{history.replaceState(null,'',h)}catch(e){}}
+ document.title=PAGES[id].t[en]+' · '+U('title');buildNav();scrollTo(0,0)}
+function closePage(){if(PAGE){PAGE=null;document.body.classList.remove('pg-on');document.title=U('title')}}
 </script>
 <script>
 (function(){

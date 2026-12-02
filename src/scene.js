@@ -6,7 +6,8 @@ const pal=h=>['hsl('+h+' 72% 74%)','hsl('+h+' 62% 57%)','hsl('+h+' 56% 43%)'];
 const COL={req:'#f08a3c',data:'#2f7fe0',doc:'#e6b422',ans:'#2fa36b',plan:'#9a63e0',warn:'#d64545'};
 const mk=(t,a,h)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(h)e.innerHTML=h;return e};
 const proj=(x,y)=>[OX+(x-y)*TW/2,OY+(x+y)*TH/2];
-const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// Com 'reduzir movimento' no sistema, a cena começa parada; o botão Play liga a animação (e a escolha vale para as próximas cenas).
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;let motionOK=(()=>{try{return localStorage.getItem('aiv-motion')==='1'}catch(e){return false}})();
 let active=null;
 function block(n,k){const s=n.s||k.s,a=s*TW/2,b=s*TH/2,h=n.h||k.h,g=mk('g',{class:'nd'});
  g.innerHTML='<polygon points="'+(-a)+','+(-h)+' 0,'+(-h+b)+' 0,'+b+' '+(-a)+',0" fill="'+k.c[1]+'"/><polygon points="'+a+','+(-h)+' 0,'+(-h+b)+' 0,'+b+' '+a+',0" fill="'+k.c[2]+'"/><polygon class="tp" points="0,'+(-h-b)+' '+a+','+(-h)+' 0,'+(-h+b)+' '+(-a)+','+(-h)+'" fill="'+k.c[0]+'"/>'+(k.p?'<circle cx="0" cy="'+(-h-9)+'" r="7.5" fill="'+k.c[0]+'" stroke="'+k.c[2]+'" stroke-width="1.5"/>':'')+'<g class="lb"></g><g class="tg"></g>';
@@ -15,8 +16,8 @@ function mount(host){
  active&&active.stop();
  host.innerHTML='<div class="sc"><div class="chips"></div><svg viewBox="40 50 342 212" role="img"><g class="lk"></g><g class="ly"></g><g class="dt"></g></svg><div class="cap"></div><div class="ctl"><div class="lg"></div><div class="ib"><button class="rp"></button><button class="ps"></button><button class="fb"></button></div></div></div>';
  const q=x=>host.querySelector(x),svg=q('svg'),lk=q('.lk'),ly=q('.ly'),dt=q('.dt'),nodes=new Map();
- let flows=[],paused=false,raf=0,last=0;
- q('.rp').innerHTML=IC.replay;q('.rp').setAttribute('aria-label',S('Repetir','Replay'));q('.ps').innerHTML=IC.pause;q('.ps').setAttribute('aria-label',S('Pausar','Pause'));q('.fb').innerHTML=IC.full;q('.fb').setAttribute('aria-label',S('Tela cheia','Fullscreen'));
+ let flows=[],paused=false,raf=0,last=0,reduce=RM&&!motionOK;
+ q('.rp').innerHTML=IC.replay;q('.rp').setAttribute('aria-label',S('Repetir','Replay'));q('.ps').innerHTML=reduce?IC.play:IC.pause;q('.ps').setAttribute('aria-label',reduce?S('Animar','Animate'):S('Pausar','Pause'));q('.fb').innerHTML=IC.full;q('.fb').setAttribute('aria-label',S('Tela cheia','Fullscreen'));
  const pts=f=>f.path.map(id=>{const o=nodes.get(id);return o?[o.x,o.y-o.h*.55]:null}).filter(Boolean);
  const at=(P,d)=>{for(let i=0;i<P.length-1;i++){const l=Math.hypot(P[i+1][0]-P[i][0],P[i+1][1]-P[i][1]);if(d<=l||i===P.length-2){const t=Math.min(1,d/l);return[P[i][0]+(P[i+1][0]-P[i][0])*t,P[i][1]+(P[i+1][1]-P[i][1])*t]}d-=l}return P[0]};
  const plen=P=>P.reduce((s,p,i)=>i?s+Math.hypot(p[0]-P[i-1][0],p[1]-P[i-1][1]):0,0);
@@ -62,7 +63,7 @@ function mount(host){
   q('.chips').innerHTML=(d.chips||[]).map(c=>'<div class="chip '+(c[2]||'')+'"><span>'+ico(c[0],c[3])+c[0]+'</span><b>'+c[1]+'</b></div>').join('');
   q('.cap').innerHTML=d.caption?'<b>'+S('Neste passo','In this step')+'</b>'+d.caption:'';{const lab=id=>{const n=d.nodes.find(x=>x.id===id);return n&&(n.label||n.tag)||''},nl=d.nodes.filter(n=>n.label||n.tag).map(n=>(n.label||'')+(n.tag?(n.label?' (':'')+n.tag+(n.label?')':''):'')+(n.hl?' ['+S('em destaque','highlighted')+']':'')),ln=(d.links||[]).map(([x,y])=>[lab(x),lab(y)]).filter(p=>p[0]&&p[1]).map(p=>p[0]+' → '+p[1]),fl=(d.flows||[]).filter(f=>f.name).map(f=>f.name+': '+f.path.map(lab).filter(Boolean).join(' → '));svg.setAttribute('aria-label',[String(d.caption||'').replace(/\.\s*$/,''),nl.length?S('Elementos: ','Elements: ')+nl.join(', '):'',ln.length?S('Ligações: ','Connections: ')+ln.join('; '):'',fl.length?S('Fluxos: ','Flows: ')+fl.join('; '):''].filter(Boolean).join('. '))}
   q('.lg').innerHTML=flows.filter(f=>f.name).map(f=>'<span><i style="--c:'+(COL[f.color]||f.color)+'"></i>'+f.name+'</span>').join('')}
- q('.ps').onclick=()=>{paused=!paused;q('.ps').innerHTML=paused?IC.play:IC.pause;q('.ps').setAttribute('aria-label',paused?S('Continuar','Resume'):S('Pausar','Pause'))};
+ q('.ps').onclick=()=>{if(reduce){reduce=false;motionOK=true;try{localStorage.setItem('aiv-motion','1')}catch(e){}dt.innerHTML='';flows.forEach(f=>{f.acc=f.every||800;f.dots=[]});raf=requestAnimationFrame(t=>{last=t;tick(t)});q('.ps').innerHTML=IC.pause;q('.ps').setAttribute('aria-label',S('Pausar','Pause'));return}paused=!paused;q('.ps').innerHTML=paused?IC.play:IC.pause;q('.ps').setAttribute('aria-label',paused?S('Continuar','Resume'):S('Pausar','Pause'))};
  q('.fb').onclick=()=>host.classList.toggle('full');host.onkeydown=e=>{if(e.key==='Escape')host.classList.remove('full')};
  q('.rp').onclick=()=>{dt.innerHTML='';flows.forEach(f=>{f.acc=f.every||800;f.dots=[]});[...nodes.values()].forEach((o,i)=>{o.g.style.opacity=0;setTimeout(()=>{o.g.style.opacity=1},120+(o.delay||i*90))})};
  const api={set,stop(){cancelAnimationFrame(raf)}};active=api;if(!reduce)raf=requestAnimationFrame(t=>{last=t;tick(t)});return api}
