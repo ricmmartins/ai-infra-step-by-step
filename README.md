@@ -57,7 +57,7 @@ All 26 lessons have "In practice" on all 167 steps, "Go deeper" on 121 and 19 il
 No tracking, cookies or external calls. Progress and settings stay in your browser's `localStorage` only.
 
 ## Credits
-Inspired by the [System Design](https://designed-to-scale.vercel.app/) course by Dilum Sanjaya. No code or text copied.
+Inspired by the [System Design](https://designed-to-scale.vercel.app/) course by Dilum Sanjaya.
 
 ## License
 Code: MIT ([LICENSE](LICENSE)). Content: CC BY-SA 4.0 ([LICENSE-CONTENT.md](LICENSE-CONTENT.md)).
