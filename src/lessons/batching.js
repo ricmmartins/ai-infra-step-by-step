@@ -14,8 +14,47 @@ function sched(cont){const rows=Array.from({length:SL},()=>[]);
 function tiles(rows){const cols=rows[0].length,d=(15-cols)*.075,ns=[];
  rows.forEach((r,ri)=>r.forEach((v,c)=>{if(v===-2)return;const o={s:.27,h:5,delay:c*70};ns.push(v===-1?N('t'+ri+'_'+c,'free',.4+d+.3*c,1+(-d)+.3*ri,'',{...o,h:2}):N('t'+ri+'_'+c,'app',.4+d+.3*c,1-d+.3*ri,'',{...o,hue:v*47}))}));
  return ns}
+
+steps.push({h:'Simule a fila',
+ p:['Agora com muitas requisições chegando ao acaso. Você escolhe quantas chegam por segundo, quantas vagas o lote tem, o tamanho médio das respostas e quanto ele varia. O simulador roda mil requisições (sempre com a mesma semente, então o resultado se repete) e mede a espera na fila e a latência.','Compare os dois modos com a mesma carga. Depois suba a taxa de chegada até a fila explodir.'],
+ key:'Fila estável exige capacidade maior que a demanda. O batching contínuo aumenta a capacidade efetiva da mesma GPU; ele não muda a regra. Passou do limite, a espera cresce sem parar nos dois modos.',
+ warn:'O tempo de cada passo de decode aqui é um modelo simplificado (conta nossa, ilustrativo): 20 ms fixos mais 0,5 ms por requisição no lote, sem prefill. Engines reais têm outra curva. Os números servem para comparar cenários, não para dimensionar.',
+ prac:['Para dimensionar de verdade, troque o modelo do simulador pelo seu teste de carga: meça tokens por segundo por GPU em cada concorrência e planeje com uma folga abaixo do máximo medido, para a fila não viver perto do ponto de explosão.'],
+ deep:['Como o simulador funciona (conta nossa): chegadas com intervalos exponenciais (processo de Poisson) e tamanhos de resposta log-normais em torno da média escolhida. No modo contínuo, a cada passo de decode as vagas livres recebem quem está na fila, e cada requisição sai ao terminar. No modo estático, um lote só começa quando o anterior termina, e todas as requisições do lote só voltam quando a mais longa acaba, como no passo 2.','Demanda em tokens por segundo = chegadas por segundo × tamanho médio da resposta. Capacidade no modo contínuo com o lote cheio = vagas ÷ tempo do passo. Quando a demanda chega perto da capacidade, a espera cresce muito rápido: é o comportamento clássico de filas, e por isso se planeja com folga.']});
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const VAR=()=>[[S('Baixa','Low'),.25],[S('Média','Medium'),.6],[S('Alta','High'),1]],MODE=()=>[S('Contínuo','Continuous'),S('Estático','Static')];
+const SIMN=1000,STEP=b=>20+.5*b;
+function simulate(lam,B,Lm,sg,cont){const r=rng(42),arr=[],len=[];let t=0;
+ for(let k=0;k<SIMN;k++){t+=-Math.log(1-r())/lam*1000;arr.push(t);const u1=r()||1e-9,u2=r(),z=Math.sqrt(-2*Math.log(u1))*Math.cos(2*Math.PI*u2);len.push(Math.max(1,Math.min(Lm*8,Math.round(Lm*Math.exp(sg*z-sg*sg/2)))))}
+ const start=Array(SIMN),end=Array(SIMN);let now=0,nx=0,busy=0,cap=0;
+ if(cont){const act=[],q=[];
+  while(nx<SIMN||q.length||act.length){while(nx<SIMN&&arr[nx]<=now)q.push(nx++);
+   if(!act.length&&!q.length){now=arr[nx];continue}
+   while(act.length<B&&q.length){const j=q.shift();start[j]=now;act.push([j,len[j]])}
+   now+=STEP(act.length);busy+=act.length;cap+=B;
+   for(let k=act.length-1;k>=0;k--){if(--act[k][1]===0){end[act[k][0]]=now;act.splice(k,1)}}}}
+ else{const q=[];while(nx<SIMN||q.length){while(nx<SIMN&&arr[nx]<=now)q.push(nx++);
+   if(!q.length){now=arr[nx];continue}
+   const g=q.splice(0,B),m=Math.max(...g.map(j=>len[j]));g.forEach(j=>start[j]=now);now+=STEP(g.length)*m;g.forEach(j=>end[j]=now);
+   busy+=g.reduce((a,j)=>a+len[j],0);cap+=B*m}}
+ const pc=(a,p)=>{const s=[...a].sort((x,y)=>x-y);return s[Math.min(s.length-1,Math.floor(p*s.length))]};
+ const wait=arr.map((a,j)=>start[j]-a),lat=arr.map((a,j)=>end[j]-a),tok=len.reduce((a,b)=>a+b,0),T=arr[SIMN-1];
+ const lastQ=SIMN-start.filter(s=>s<=T).length;
+ return{w50:pc(wait,.5),w95:pc(wait,.95),l50:pc(lat,.5),l95:pc(lat,.95),thr:tok/(now-arr[0])*1000,occ:busy/cap,lastQ,dem:lam*Lm,capc:B/STEP(B)*1000}}
 Lesson({id:'batching',steps,
-scene(i){const use=LEN.reduce((a,b)=>a+b,0),four=LEN.slice(0,4);let rows,ch=[],cap='';
+ctrl:[{k:'la',t:'r',min:.5,max:12,step:.5,val:2,lab:()=>S('Chegadas por segundo:','Arrivals per second:'),fmt:v=>String(v).replace('.',LANG==='en'?'.':','),on:[6]},
+ {k:'bs',t:'r',min:1,max:64,step:1,val:32,lab:()=>S('Vagas no lote:','Batch slots:'),fmt:v=>v,on:[6]},
+ {k:'lm',t:'r',min:50,max:800,step:50,val:300,lab:()=>S('Tamanho médio da resposta:','Average answer length:'),fmt:v=>v+' tokens',on:[6]},
+ {k:'vr',t:'s',val:1,opts:()=>VAR().map(v=>v[0]),lab:()=>S('Variação do tamanho','Length variation'),on:[6]},
+ {k:'md',t:'s',val:0,opts:MODE,lab:()=>'Batching',on:[6]}],
+scene(i,st){
+ if(i===6){const m=simulate(st.la,st.bs,st.lm,VAR()[st.vr][1],st.md===0),boom=m.lastQ>50||m.w95>60000,P=(sx,sy)=>[((sx-200)/39+(sy-74)/19.5)/2,((sy-74)/19.5-(sx-200)/39)/2],at=(id,k,sx,sy,l,o)=>{const q=P(sx,sy);return N(id,k,q[0],q[1],l,o)};
+  const loc=LANG==='en'?'en-US':'pt-BR',f=ms=>ms>=1000?(Math.round(ms/100)/10).toLocaleString(loc)+' s':Math.round(ms)+' ms',n=v=>Math.round(v).toLocaleString(loc);
+  return{nodes:[at('u','user',80,165,S('Chegadas','Arrivals'),{s:.45,tag:st.la.toLocaleString(loc)+'/s'}),at('q',boom?'bad':m.w95>2000?'kv':'tool',190,165,S('Fila','Queue'),{s:.5,tag:boom?S('explodiu','blew up'):'p95 '+f(m.w95)}),at('g','gpu',300,120,'GPU',{s:.6,tag:Math.round(m.occ*100)+'% '+S('das vagas','of slots')}),at('d','app',335,225,S('Respostas','Answers'),{s:.45})],
+   links:[['u','q'],['q','g'],['g','d']],flows:[F(['u','q'],'req','',Math.max(250,1500/st.la),boom?{burst:3}:undefined),F(['q','g','d'],'ans','',900)],
+   chips:[[S('Espera na fila p50 / p95','Queue wait p50 / p95'),f(m.w50)+' / '+f(m.w95),boom?'bad':m.w95>2000?'warn':'good'],[S('Latência total p50 / p95','Total latency p50 / p95'),f(m.l50)+' / '+f(m.l95)],[S('Demanda / capacidade com lote cheio','Demand / capacity at full batch'),n(m.dem)+' / '+n(m.capc)+' tok/s',m.dem>m.capc?'bad':m.dem>.8*m.capc?'warn':'good'],[S('Throughput medido','Measured throughput'),n(m.thr)+' tok/s'],[S('Ocupação das vagas','Slot occupancy'),Math.round(m.occ*100)+'%',m.occ<.6?'warn':'']],
+   caption:boom?S('A fila explodiu: a demanda passou do que este modo consegue servir.','The queue blew up: demand exceeded what this mode can serve.'):S('Simulação: conta nossa, valores ilustrativos.','Simulation: our model, illustrative values.')}}
+const use=LEN.reduce((a,b)=>a+b,0),four=LEN.slice(0,4);let rows,ch=[],cap='';
  if(i===1||i===2||i===5){const s=sched(i!==1);rows=s.rows;const u=Math.round(use/(SL*s.span)*100);ch=[[S('Uso da GPU','GPU utilization'),u+'%',i===1?'bad':'good'],[S('Passos','Steps'),String(s.span)],[S('Requisições','Requests'),'8']];
   cap=i===1?S('Batch estático: as vagas listradas ficam ociosas esperando a requisição mais longa.','Static batch: the striped slots sit idle waiting for the longest request.'):S('Batching contínuo: assim que uma requisição termina, a próxima ocupa a vaga.','Continuous batching: as soon as a request ends, the next one takes the slot.')}
  else if(i===0){rows=four.map((n,r)=>Array.from({length:8},(_,k)=>k<n?r:-2));ch=[[S('Linhas','Rows'),S('requisições','requests')],[S('Colunas','Columns'),S('passos de decode','decode steps')]];cap=S('Quatro requisições de 3, 8, 4 e 6 passos de decode. A mais longa decide quanto o lote dura.','Four requests of 3, 8, 4 and 6 decode steps. The longest one decides how long the batch lasts.')}
