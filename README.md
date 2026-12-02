@@ -1,5 +1,4 @@
-# AI Infra step by step
-
+# AI Infra - Visual guide
 **Leia em português: [README.pt-BR.md](README.pt-BR.md)**
 
 Interactive visual guide to AI infrastructure on Azure, in English and Portuguese: 26 lessons in 6 modules, animated isometric scenes, saved progress, search, a visual glossary and step-by-step navigation.
