@@ -104,8 +104,9 @@ const MCOL=['#e0a84a','#7fbf00','#6a96ea','#a07ae3','#43b9a3','#e07a8a','#8896a2
 const FOLDER=c=>'<svg class="fo" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M2.5 6.5a2 2 0 0 1 2-2h4.6l2 2.2h8.4a2 2 0 0 1 2 2v9.8a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z" fill="'+c+'" stroke="currentColor" stroke-width="1.3"/></svg>';
 const FILE='<svg class="fi" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>';
 const MOPEN={};
+const HOUSE='<svg class="fo" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2V20a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1z" fill="#f5cf7a" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>';
 function buildNav(){
- const d=doneSet(),tot=PLAN.length,en=LANG==='en'?1:0;let h='<div class="nh"><b>'+U('course')+'</b><span>'+tot+' '+U('lessons')+'</span></div>',o='';
+ const d=doneSet(),tot=PLAN.length,en=LANG==='en'?1:0;let h='<div class="nh"><b>'+U('course')+'</b><span>'+tot+' '+U('lessons')+'</span></div><a class="hm'+(PAGE==='home'?' on':'')+'" href="#home"'+(PAGE==='home'?' aria-current="page"':'')+'>'+HOUSE+'<span>'+PAGES.home.t[en]+'</span></a>',o='<option value="home"'+(PAGE==='home'?' selected':'')+'>'+PAGES.home.t[en]+'</option>';
  const grp=(key,name,col,items,isOn)=>{const open=key in MOPEN?MOPEN[key]:isOn,dn=items.filter(x=>x.done).length;
   return'<details class="md" data-k="'+key+'"'+(open?' open':'')+'><summary>'+FOLDER(col)+'<span class="mn">'+name+'</span>'+(items.some(x=>x.cnt)?'<i class="mc">'+dn+'/'+items.filter(x=>x.cnt).length+'</i>':'')+'</summary><div class="ml">'+items.map(x=>x.html).join('')+'</div></details>'};
  MODS.forEach((m,mi)=>{const mn=m[en];o+='<optgroup label="'+mn+'">';const items=[];
@@ -114,7 +115,7 @@ function buildNav(){
    o+='<option value="'+p[0]+'"'+(ok?'':' disabled')+(on?' selected':'')+'>'+(d.has(p[0])?'✓ ':'')+t+(ok?'':' ('+U('soon')+')')+'</option>'});
   h+=grp('m'+mi,String(mi+1).padStart(2,'0')+'. '+mn,MCOL[mi],items,!!cur&&PLAN.some(p=>p[1]===mi&&p[0]===cur.id)||(!cur&&!PAGE&&mi===0));
   o+='</optgroup>'});
- const xs=Object.keys(PAGES);
+ const xs=Object.keys(PAGES).filter(k=>k!=='home');
  h+=grp('x',U('extras'),MCOL[6],xs.map(k=>({cnt:false,html:'<a href="#'+k+'" class="'+(PAGE===k?'on':'')+'"'+(PAGE===k?' aria-current="page"':'')+'>'+FILE+'<span>'+PAGES[k].t[en]+'</span></a>'})),!!PAGE);
  o+='<optgroup label="'+U('extras')+'">'+xs.map(k=>'<option value="'+k+'"'+(PAGE===k?' selected':'')+'>'+PAGES[k].t[en]+'</option>').join('')+'</optgroup>';
  $('#side').innerHTML=h;$('#pick').innerHTML=o;
