@@ -1,5 +1,4 @@
-# AI Infra passo a passo
-
+# AI Infra - Guia visual
 **Read in English: [README.md](README.md)**
 
 Guia visual e interativo sobre infraestrutura de AI no Azure, em português e inglês: 26 lições em 6 módulos, cenas isométricas animadas, progresso salvo, busca, glossário visual e navegação por passos.
