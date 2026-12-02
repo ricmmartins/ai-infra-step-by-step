@@ -57,7 +57,7 @@ As 26 lições têm "Na prática" em todos os 167 passos, "Aprofundar" em 121 e 
 Sem rastreamento, cookies ou chamadas externas. O progresso e as preferências ficam só no `localStorage` do seu navegador.
 
 ## Créditos
-Inspirado no curso [System Design](https://designed-to-scale.vercel.app/), de Dilum Sanjaya. Sem código ou texto copiados.
+Inspirado no curso [System Design](https://designed-to-scale.vercel.app/), de Dilum Sanjaya. 
 
 ## Licença
 Código: MIT ([LICENSE](LICENSE)). Conteúdo: CC BY-SA 4.0 ([LICENSE-CONTENT.md](LICENSE-CONTENT.md)).
